@@ -147,6 +147,7 @@
     var items = $$(".gallery__item", gallery);
     var filters = $$(".filter");
     var empty = $(".gallery-empty");
+    var ba = $("[data-ba-section]");
 
     var applyFilter = function (cat) {
       var shown = 0;
@@ -161,8 +162,13 @@
         it.classList.toggle("is-hidden", !show);
         if (show) shown++;
       });
-      if (empty) empty.hidden = shown > 0;
+      var onlyBa = cat === "antes-despues";
+      if (empty) empty.hidden = shown > 0 || onlyBa;
       gallery.hidden = shown === 0;
+      if (ba) {
+        ba.hidden = !(cat === "todos" || onlyBa);
+        ba.classList.toggle("is-alone", onlyBa);
+      }
     };
     filters.forEach(function (f) {
       f.addEventListener("click", function () {
@@ -235,9 +241,36 @@
   $$(".ba").forEach(function (el) {
     var range = $(".ba__range", el);
     var update = function () { el.style.setProperty("--pos", range.value + "%"); };
-    range.addEventListener("input", update);
+    range.addEventListener("input", function () { el.classList.remove("is-hint"); update(); });
+    range.addEventListener("pointerdown", function () { el.classList.add("is-drag"); });
+    ["pointerup", "pointercancel", "blur"].forEach(function (ev) {
+      range.addEventListener(ev, function () { el.classList.remove("is-drag"); });
+    });
     update();
   });
+
+  // Comparadores de Proyectos: al aparecer, la línea se mueve sola para indicar que se puede deslizar
+  var hintBa = $$(".ba--pro");
+  if (hintBa.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var baIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        baIo.unobserve(en.target);
+        var el = en.target, range = $(".ba__range", el);
+        var steps = [70, 30, 50], i = 0;
+        el.classList.add("is-hint");
+        var next = function () {
+          if (!el.classList.contains("is-hint")) return; // el usuario ya lo movió
+          if (i >= steps.length) { el.classList.remove("is-hint"); return; }
+          range.value = steps[i++];
+          el.style.setProperty("--pos", range.value + "%");
+          setTimeout(next, 750);
+        };
+        setTimeout(next, 300);
+      });
+    }, { threshold: .55 });
+    hintBa.forEach(function (el) { baIo.observe(el); });
+  }
 
   /* ---------- Formulario de diagnóstico ---------- */
   var form = $("#lead-form");

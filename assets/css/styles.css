@@ -606,3 +606,32 @@ body.nav-open { overflow: hidden; }
   .nav__link { padding: 10px 6px; font-size: .8rem; }
   .nav__spark { display: none; }
 }
+
+/* ---------- Antes y Después (estilo comparador interactivo) ---------- */
+.ba-section { margin-top: 72px; }
+.ba-section[hidden] { display: none; }
+.ba-section__head { text-align: center; max-width: 760px; margin: 0 auto 36px; }
+.ba-section__title { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; line-height: 1.05; letter-spacing: -.02em; margin: .2em 0 .35em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ba-section__title .accent { -webkit-text-fill-color: transparent; }
+.ba-section__sub { font-size: clamp(1rem, 2.2vw, 1.15rem); font-weight: 600; color: var(--teal); margin: 0; }
+.ba-list { display: grid; gap: 40px; max-width: 960px; margin: 0 auto; }
+.ba-card { margin: 0; background: #fff; border-radius: calc(var(--radius) + 4px); box-shadow: var(--shadow-lg); overflow: hidden; }
+.ba-card__cap { display: flex; align-items: center; gap: 14px; padding: 16px 20px; }
+.ba-card__cap strong { display: block; font-size: 1.05rem; color: var(--ink); }
+.ba-card__cap span span, .ba-card__cap > span:last-child { color: var(--gray-600); font-size: .9rem; }
+.ba-card__n { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; color: #fff !important; font-weight: 800; font-size: .9rem !important; background: var(--grad); }
+.ba--pro { aspect-ratio: 4/3; border-radius: 0; box-shadow: none; cursor: ew-resize; }
+.ba--pro .ba__handle { width: 2px; margin-left: -1px; background: rgba(255,255,255,.95); box-shadow: 0 0 12px rgba(0,0,0,.25); }
+.ba--pro .ba__handle::after {
+  content: ""; width: 52px; height: 52px; background: #fff;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23151515' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: center; background-size: 26px;
+  box-shadow: 0 6px 20px rgba(0,0,0,.28); transition: transform .2s var(--ease);
+}
+.ba--pro:hover .ba__handle::after, .ba--pro.is-drag .ba__handle::after { transform: translate(-50%, -50%) scale(1.08); }
+.ba--pro .ba__label { top: auto; bottom: 16px; background: rgba(255,255,255,.92); color: var(--ink); }
+.ba--pro .ba__label--after { background: var(--grad); color: #fff; }
+.ba--pro:has(.ba__range:focus-visible) { outline: 3px solid var(--blue); outline-offset: -3px; }
+.ba--pro.is-hint .ba__before, .ba--pro.is-hint .ba__handle { transition: clip-path .7s var(--ease), left .7s var(--ease); }
+@media (min-width: 768px) { .ba-card__cap { padding: 20px 26px; } }
+.ba-section.is-alone { margin-top: 8px; }
