@@ -409,7 +409,10 @@
   /* ---------- Contador de visitas ----------
      Sitio estático: el total se guarda en Abacus (abacus.jasoncameron.dev).
      Cada sesión del navegador suma 1 visita; el resto de páginas solo lee el total. */
-  (function () {
+  // DESACTIVADO: el contador está oculto y no se consulta el servicio.
+  // Para volver a mostrarlo, cambiar MOSTRAR_VISITAS a true.
+  var MOSTRAR_VISITAS = false;
+  if (MOSTRAR_VISITAS) (function () {
     var bottom = $(".footer__bottom");
     if (!bottom || !window.fetch) return;
     var API = "https://abacus.jasoncameron.dev/";
