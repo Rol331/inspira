@@ -532,3 +532,77 @@ body.nav-open { overflow: hidden; }
 .ia-more summary small { color: var(--gray-400); font-weight: 500; margin-left: 4px; margin-right: auto; }
 .ia-subtitle { font-size: .72rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--teal); margin: 0 0 10px; }
 .ia-protect img { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
+
+/* =========================================================
+   Correcciones (dic 2026)
+   ========================================================= */
+
+/* Logo más grande sobre pestaña blanca que sobresale del header */
+.header .logo {
+  align-self: flex-start; position: relative; z-index: 2;
+  background: #fff; padding: 8px 16px 12px; border-radius: 0 0 22px 22px;
+  box-shadow: 0 10px 26px rgba(16,24,27,.14);
+}
+.header .logo__img { height: 56px; }
+@media (min-width: 992px) {
+  .header .logo { padding: 10px 24px 16px; border-radius: 0 0 30px 30px; }
+  .header .logo__img { height: 74px; }
+}
+
+/* "Cuéntanos tu proyecto" en blanco, discreto */
+.header__cta.btn--primary {
+  background: #fff; color: var(--ink); border: 1px solid var(--gray-200, #e3e7e8);
+  box-shadow: 0 2px 8px rgba(16,24,27,.06);
+}
+.header__cta.btn--primary:hover { background: #fff; color: var(--blue); border-color: var(--blue); box-shadow: 0 4px 14px rgba(16,24,27,.1); }
+
+/* Submenú de Proyectos */
+.nav__item--drop { position: relative; }
+.nav__caret { width: 13px; height: 13px; margin-left: 4px; vertical-align: -1px; transition: transform .25s var(--ease); }
+.nav__sub {
+  position: absolute; top: 100%; left: 50%; min-width: 220px; z-index: 5;
+  transform: translate(-50%, 8px); opacity: 0; visibility: hidden;
+  background: #fff; border-radius: 14px; padding: 8px; margin: 0; list-style: none;
+  box-shadow: 0 18px 40px rgba(16,24,27,.16); border: 1px solid rgba(16,24,27,.06);
+  transition: opacity .2s, transform .2s var(--ease), visibility .2s;
+}
+.nav__sub::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+.nav__sub a { display: block; padding: 10px 14px; border-radius: 10px; font-weight: 600; font-size: .9rem; white-space: nowrap; }
+.nav__sub a:hover, .nav__sub a:focus-visible { background: var(--gray-100, #f1f4f4); color: var(--blue); }
+.nav__item--drop:hover .nav__sub, .nav__item--drop:focus-within .nav__sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.nav__item--drop:hover .nav__caret, .nav__item--drop:focus-within .nav__caret { transform: rotate(180deg); }
+.m-sub { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 12px; border-bottom: 1px solid var(--gray-100); }
+.m-sub a { font-size: .9rem; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: var(--gray-100, #f1f4f4); }
+
+/* Franja parallax de lado a lado */
+.parallax { position: relative; height: clamp(300px, 52vw, 560px); overflow: hidden; color: #fff; display: grid; align-items: center; }
+.parallax__bg { position: absolute; left: 0; right: 0; top: -15%; height: 130%; background-size: cover; background-position: center; will-change: transform; }
+.parallax::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,16,18,.72), rgba(10,16,18,.2) 75%); }
+.parallax__content { position: relative; z-index: 1; }
+.parallax__kicker { font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; opacity: .85; margin: 0 0 8px; }
+.parallax__title { font-size: clamp(2rem, 5.5vw, 3.6rem); font-weight: 800; line-height: 1.1; margin: 0; }
+.parallax__title .accent { color: #7fe39a; }
+
+/* Formulario "Diseña con IA" */
+.ia-code { font-size: clamp(1.6rem, 5vw, 2.2rem); font-weight: 800; letter-spacing: .08em; margin: 6px 0 12px; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ia-steps { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 18px; }
+.ia-steps li { display: flex; gap: 14px; align-items: flex-start; }
+.ia-steps__n { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 800; background: var(--grad); }
+.ia-steps strong { display: block; margin-bottom: 2px; }
+.ia-steps p { margin: 0; color: var(--gray-600); }
+.nav__link { white-space: nowrap; display: inline-flex; align-items: center; }
+.nav__list { align-items: center; }
+@media (min-width: 992px) and (max-width: 1399px) {
+  .header__inner { gap: 10px; }
+  .nav__list { gap: 0; }
+  .nav__link { padding: 10px 8px; font-size: .84rem; }
+  .nav__link::after { left: 8px; right: 8px; }
+  .header__cta { padding: 9px 14px; font-size: .8rem; }
+  .header .logo { padding: 8px 18px 12px; }
+  .header .logo__img { height: 62px; }
+}
+@media (min-width: 992px) and (max-width: 1099px) {
+  .header .logo__img { height: 54px; }
+  .nav__link { padding: 10px 6px; font-size: .8rem; }
+  .nav__spark { display: none; }
+}

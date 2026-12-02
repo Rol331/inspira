@@ -41,7 +41,15 @@
           <li><a class="nav__link" href="index.html">Inicio</a></li>
           <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
           <li><a class="nav__link" href="servicios.html">Servicios</a></li>
-          <li><a class="nav__link" href="proyectos.html" aria-current="page">Proyectos</a></li>
+          <li class="nav__item nav__item--drop"><a class="nav__link" href="proyectos.html" aria-current="page" aria-haspopup="true">Proyectos<svg class="nav__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+            <ul class="nav__sub">
+              <li><a href="proyectos.html">Todos</a></li>
+              <li><a href="proyectos.html#cocinas">Cocinas a Medida</a></li>
+              <li><a href="proyectos.html#residencial">Residencial</a></li>
+              <li><a href="proyectos.html#comercial">Comercial</a></li>
+              <li><a href="proyectos.html#antes-despues">Antes y Después</a></li>
+            </ul>
+          </li>
           <li><a class="nav__link nav__link--ia" href="disena-con-ia.html"><svg class="nav__spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>Diseña con IA</a></li>
           <li><a class="nav__link" href="contacto.html">Contacto</a></li>
         </ul>
@@ -55,6 +63,7 @@
     <a class="m-link" href="nosotros.html">Nosotros <span aria-hidden="true">→</span></a>
     <a class="m-link" href="servicios.html">Servicios <span aria-hidden="true">→</span></a>
     <a class="m-link" href="proyectos.html" aria-current="page">Proyectos <span aria-hidden="true">→</span></a>
+    <div class="m-sub"><a href="proyectos.html#cocinas">Cocinas a Medida</a><a href="proyectos.html#residencial">Residencial</a><a href="proyectos.html#comercial">Comercial</a><a href="proyectos.html#antes-despues">Antes y Después</a></div>
     <a class="m-link m-link--ia" href="disena-con-ia.html"><span><svg class="nav__spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>Diseña con IA</span> <span aria-hidden="true">→</span></a>
     <a class="m-link" href="contacto.html">Contacto <span aria-hidden="true">→</span></a>
     <a class="btn btn--primary btn--block" href="contacto.html">Cuéntanos tu proyecto</a>
@@ -197,111 +206,10 @@
             <img src="assets/img/com-07-sm.webp" alt="Comedor integrado" loading="lazy">
             <figcaption><strong>Comedor integrado</strong>Diseño de interiores · Muro de espejo</figcaption>
           </button>
-          <button class="gallery__item wide" type="button" data-cat="cocinas residencial" data-full="assets/img/cocina-3.webp">
-            <img src="assets/img/cocina-3-sm.webp" alt="Cocina con isla" loading="lazy">
-            <figcaption><strong>Cocina con isla</strong>Mobiliario a medida · Cubierta oscura · Luminarias colgantes</figcaption>
-          </button>
-          <button class="gallery__item tall" type="button" data-cat="residencial" data-full="assets/img/sala-5.webp">
-            <img src="assets/img/sala-5-sm.webp" alt="Comedor iluminado" loading="lazy">
-            <figcaption><strong>Comedor iluminado</strong>Diseño de interiores · Cielo raso con iluminación LED</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="residencial" data-full="assets/img/bano-3.webp">
-            <img src="assets/img/bano-3-sm.webp" alt="Baño en mármol" loading="lazy">
-            <figcaption><strong>Baño en mármol</strong>Proyecto integral · Mueble de lavatorio a medida</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="cocinas residencial" data-full="assets/img/cocina-1.webp">
-            <img src="assets/img/cocina-1-sm.webp" alt="Cocina integrada" loading="lazy">
-            <figcaption><strong>Cocina integrada</strong>Mobiliario a medida · Isla y comedor integrado</figcaption>
-          </button>
-          <button class="gallery__item tall" type="button" data-cat="residencial" data-full="assets/img/bar-2.webp">
-            <img src="assets/img/bar-2-sm.webp" alt="Vitrina iluminada" loading="lazy">
-            <figcaption><strong>Vitrina iluminada</strong>Mobiliario a medida · Vidrio y perfilería negra</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="residencial" data-full="assets/img/sala-1.webp">
-            <img src="assets/img/sala-1-sm.webp" alt="Comedor con estanterías" loading="lazy">
-            <figcaption><strong>Comedor con estanterías</strong>Mobiliario a medida · Nichos iluminados</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="cocinas residencial" data-full="assets/img/bar-1.webp">
-            <img src="assets/img/bar-1-sm.webp" alt="Barra y vitrinas" loading="lazy">
-            <figcaption><strong>Barra y vitrinas</strong>Mobiliario a medida · Barra de cocina y licorera</figcaption>
-          </button>
-          <button class="gallery__item tall" type="button" data-cat="residencial" data-full="assets/img/bano-1.webp">
-            <img src="assets/img/bano-1-sm.webp" alt="Baño de visitas" loading="lazy">
-            <figcaption><strong>Baño de visitas</strong>Proyecto integral · Espejo retroiluminado</figcaption>
-          </button>
-          <button class="gallery__item wide" type="button" data-cat="residencial" data-full="assets/img/sala-6.webp">
-            <img src="assets/img/sala-6-sm.webp" alt="Muro de mármol" loading="lazy">
-            <figcaption><strong>Muro de mármol</strong>Diseño de interiores · Panel de madera y lámpara de globos</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="residencial" data-full="assets/img/bar-3.webp">
-            <img src="assets/img/bar-3-sm.webp" alt="Bar con techo de madera" loading="lazy">
-            <figcaption><strong>Bar con techo de madera</strong>Proyecto integral · Vitrinas y barra</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="residencial" data-full="assets/img/sala-2.webp">
-            <img src="assets/img/sala-2-sm.webp" alt="Comedor de vidrio" loading="lazy">
-            <figcaption><strong>Comedor de vidrio</strong>Diseño de interiores · Iluminación de pared</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="residencial" data-full="assets/img/bano-2.webp">
-            <img src="assets/img/bano-2-sm.webp" alt="Baño con mueble flotante" loading="lazy">
-            <figcaption><strong>Baño con mueble flotante</strong>Proyecto integral · Mueble suspendido</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="cocinas residencial" data-full="assets/img/cocina-2.webp">
-            <img src="assets/img/cocina-2-sm.webp" alt="Cocina abierta" loading="lazy">
-            <figcaption><strong>Cocina abierta</strong>Mobiliario a medida · Melamina y cubierta de cuarzo</figcaption>
-          </button>
-          <button class="gallery__item tall" type="button" data-cat="residencial" data-full="assets/img/sala-4.webp">
-            <img src="assets/img/sala-4-sm.webp" alt="Comedor principal" loading="lazy">
-            <figcaption><strong>Comedor principal</strong>Diseño de interiores · Cielo raso decorativo</figcaption>
-          </button>
-          <button class="gallery__item tall" type="button" data-cat="residencial" data-full="assets/img/bar-5.webp">
-            <img src="assets/img/bar-5-sm.webp" alt="Vitrina licorera" loading="lazy">
-            <figcaption><strong>Vitrina licorera</strong>Mobiliario a medida · Vidrio templado e iluminación</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="residencial" data-full="assets/img/sala-3.webp">
-            <img src="assets/img/sala-3-sm.webp" alt="Comedor y pasillo" loading="lazy">
-            <figcaption><strong>Comedor y pasillo</strong>Diseño de interiores · Estanterías iluminadas</figcaption>
-          </button>
-          <button class="gallery__item tall" type="button" data-cat="residencial" data-full="assets/img/bano-4.webp">
-            <img src="assets/img/bano-4-sm.webp" alt="Ducha con mampara" loading="lazy">
-            <figcaption><strong>Ducha con mampara</strong>Proyecto integral · Vidrio templado</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="residencial" data-full="assets/img/sala-7.webp">
-            <img src="assets/img/sala-7-sm.webp" alt="Muro decorativo" loading="lazy">
-            <figcaption><strong>Muro decorativo</strong>Proyecto integral · Paneles y apliques de luz</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="residencial" data-full="assets/img/bar-4.webp">
-            <img src="assets/img/bar-4-sm.webp" alt="Sala de bar" loading="lazy">
-            <figcaption><strong>Sala de bar</strong>Proyecto integral · Remodelación completa</figcaption>
-          </button>
-          <button class="gallery__item tall" type="button" data-cat="residencial" data-full="assets/img/bano-5.webp">
-            <img src="assets/img/bano-5-sm.webp" alt="Baño compacto" loading="lazy">
-            <figcaption><strong>Baño compacto</strong>Proyecto integral · Optimización de espacio</figcaption>
-          </button>
-          <button class="gallery__item " type="button" data-cat="residencial" data-full="assets/img/bano-6.webp">
-            <img src="assets/img/bano-6-sm.webp" alt="Lavatorio de sobreponer" loading="lazy">
-            <figcaption><strong>Lavatorio de sobreponer</strong>Proyecto integral · Mármol oscuro</figcaption>
-          </button>
         </div>
         <div class="gallery-empty" hidden>
           <p><strong>Muy pronto publicaremos proyectos en esta categoría.</strong></p>
           <a class="btn btn--primary btn--sm" href="contacto.html">Cuéntanos tu proyecto</a>
-        </div>
-
-        <!-- Antes y Después: reemplazar las imágenes por fotos reales del mismo ambiente antes y después de la obra -->
-        <div data-ba-section style="margin-top:72px">
-          <div class="section-head center">
-            <span class="eyebrow">Antes y Después</span>
-            <h2 class="section-title">La transformación, <span class="accent text-grad">en un deslizamiento</span></h2>
-            <p class="lead">Arrastra el control para comparar el estado inicial con el resultado final.</p>
-          </div>
-          <div class="ba" style="max-width:960px;margin:0 auto">
-            <img src="assets/img/sala-7.webp" alt="Después: muro decorativo con paneles e iluminación" loading="lazy">
-            <img class="ba__before" src="assets/img/sala-7.webp" alt="Antes: ambiente antes de la remodelación" loading="lazy" style="filter:grayscale(1) brightness(.75) contrast(.85)">
-            <span class="ba__label ba__label--before">Antes</span>
-            <span class="ba__label ba__label--after">Después</span>
-            <span class="ba__handle" aria-hidden="true"></span>
-            <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Comparar antes y después">
-          </div>
         </div>
       </div>
     </section>

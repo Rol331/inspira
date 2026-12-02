@@ -64,7 +64,15 @@
           <li><a class="nav__link" href="index.html" aria-current="page">Inicio</a></li>
           <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
           <li><a class="nav__link" href="servicios.html">Servicios</a></li>
-          <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+          <li class="nav__item nav__item--drop"><a class="nav__link" href="proyectos.html" aria-haspopup="true">Proyectos<svg class="nav__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+            <ul class="nav__sub">
+              <li><a href="proyectos.html">Todos</a></li>
+              <li><a href="proyectos.html#cocinas">Cocinas a Medida</a></li>
+              <li><a href="proyectos.html#residencial">Residencial</a></li>
+              <li><a href="proyectos.html#comercial">Comercial</a></li>
+              <li><a href="proyectos.html#antes-despues">Antes y Después</a></li>
+            </ul>
+          </li>
           <li><a class="nav__link nav__link--ia" href="disena-con-ia.html"><svg class="nav__spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>Diseña con IA</a></li>
           <li><a class="nav__link" href="contacto.html">Contacto</a></li>
         </ul>
@@ -78,6 +86,7 @@
     <a class="m-link" href="nosotros.html">Nosotros <span aria-hidden="true">→</span></a>
     <a class="m-link" href="servicios.html">Servicios <span aria-hidden="true">→</span></a>
     <a class="m-link" href="proyectos.html">Proyectos <span aria-hidden="true">→</span></a>
+    <div class="m-sub"><a href="proyectos.html#cocinas">Cocinas a Medida</a><a href="proyectos.html#residencial">Residencial</a><a href="proyectos.html#comercial">Comercial</a><a href="proyectos.html#antes-despues">Antes y Después</a></div>
     <a class="m-link m-link--ia" href="disena-con-ia.html"><span><svg class="nav__spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>Diseña con IA</span> <span aria-hidden="true">→</span></a>
     <a class="m-link" href="contacto.html">Contacto <span aria-hidden="true">→</span></a>
     <a class="btn btn--primary btn--block" href="contacto.html">Cuéntanos tu proyecto</a>
@@ -175,6 +184,15 @@
             <p>Fabricación e implementación coordinada por un solo equipo, con entrega supervisada.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- ===== Franja parallax ===== -->
+    <section class="parallax" aria-label="Espacios diseñados por Inspira">
+      <div class="parallax__bg" style="background-image:url(assets/img/sal-01.webp)" role="img" aria-label="Sala con cielo raso iluminado diseñada por Inspira"></div>
+      <div class="container parallax__content">
+        <p class="parallax__kicker">Inspira · Estudio de interiorismo</p>
+        <p class="parallax__title">Espacios que se <span class="accent">viven</span></p>
       </div>
     </section>
 
@@ -299,8 +317,8 @@
             <div class="collection__info"><div><small>Residencial</small><h3>Baños</h3></div><span class="collection__go" aria-hidden="true">→</span></div>
           </a>
           <a class="collection reveal" data-delay="1" href="proyectos.html#residencial">
-            <img src="assets/img/bar-4-sm.webp" alt="Bar con vitrinas iluminadas y techo de madera" loading="lazy" width="800" height="600">
-            <div class="collection__info"><div><small>Mobiliario a medida</small><h3>Bares y vitrinas</h3></div><span class="collection__go" aria-hidden="true">→</span></div>
+            <img src="assets/img/coc-11-sm.webp" alt="Alacena a medida con cajones extraíbles iluminados" loading="lazy" width="800" height="600">
+            <div class="collection__info"><div><small>Mobiliario a medida</small><h3>Alacenas y despensas</h3></div><span class="collection__go" aria-hidden="true">→</span></div>
           </a>
         </div>
         <p style="text-align:center;margin-top:2.5rem"><a class="btn btn--outline" href="proyectos.html">Ver toda la galería</a></p>
@@ -324,7 +342,7 @@
           </a>
         </div>
         <div class="map reveal" data-delay="1">
-          <iframe title="Mapa del showroom de Inspira en El Tambo, Huancayo" src="https://www.google.com/maps?q=Jr.+Pedro+G%C3%A1lvez+987,+El+Tambo,+Huancayo,+Per%C3%BA&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe title="Mapa del showroom de Inspira en El Tambo, Huancayo" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1950.8953748201457!2d-75.22439988414155!3d-12.05791357184679!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x910e963e5468887f%3A0x72e047b02454ebe6!2sInspira%20%7C%20Estudio%20de%20Dise%C3%B1o%20Interior!5e0!3m2!1ses!2spe!4v1796172476453!5m2!1ses!2spe" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>

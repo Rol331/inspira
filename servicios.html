@@ -41,7 +41,15 @@
           <li><a class="nav__link" href="index.html">Inicio</a></li>
           <li><a class="nav__link" href="nosotros.html">Nosotros</a></li>
           <li><a class="nav__link" href="servicios.html" aria-current="page">Servicios</a></li>
-          <li><a class="nav__link" href="proyectos.html">Proyectos</a></li>
+          <li class="nav__item nav__item--drop"><a class="nav__link" href="proyectos.html" aria-haspopup="true">Proyectos<svg class="nav__caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+            <ul class="nav__sub">
+              <li><a href="proyectos.html">Todos</a></li>
+              <li><a href="proyectos.html#cocinas">Cocinas a Medida</a></li>
+              <li><a href="proyectos.html#residencial">Residencial</a></li>
+              <li><a href="proyectos.html#comercial">Comercial</a></li>
+              <li><a href="proyectos.html#antes-despues">Antes y Después</a></li>
+            </ul>
+          </li>
           <li><a class="nav__link nav__link--ia" href="disena-con-ia.html"><svg class="nav__spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>Diseña con IA</a></li>
           <li><a class="nav__link" href="contacto.html">Contacto</a></li>
         </ul>
@@ -55,6 +63,7 @@
     <a class="m-link" href="nosotros.html">Nosotros <span aria-hidden="true">→</span></a>
     <a class="m-link" href="servicios.html" aria-current="page">Servicios <span aria-hidden="true">→</span></a>
     <a class="m-link" href="proyectos.html">Proyectos <span aria-hidden="true">→</span></a>
+    <div class="m-sub"><a href="proyectos.html#cocinas">Cocinas a Medida</a><a href="proyectos.html#residencial">Residencial</a><a href="proyectos.html#comercial">Comercial</a><a href="proyectos.html#antes-despues">Antes y Después</a></div>
     <a class="m-link m-link--ia" href="disena-con-ia.html"><span><svg class="nav__spark" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.3L20.5 10l-6.3 2.2L12 18.5l-2.2-6.3L3.5 10l6.3-1.7z"/></svg>Diseña con IA</span> <span aria-hidden="true">→</span></a>
     <a class="m-link" href="contacto.html">Contacto <span aria-hidden="true">→</span></a>
     <a class="btn btn--primary btn--block" href="contacto.html">Cuéntanos tu proyecto</a>

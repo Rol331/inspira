@@ -6,7 +6,9 @@
   "use strict";
 
   var WA_NUMBER = "51982219856";
-  var WA_DEFAULT_MSG = "Hola Inspira 👋, quiero contarles sobre mi proyecto y solicitar una evaluación.";
+  // Mensajes de wa.link/tza14t (general) y wa.link/5lygu5 (Diseña con IA)
+  var WA_DEFAULT_MSG = "¡Hola, Inspira! 👋 Me encantaría diseñar un espacio con ustedes y solicitar una evaluación. ¿Cómo podemos empezar?";
+  var WA_IA_MSG = "¡Hola, Inspira! Me gustaría probar su herramienta de IA para diseñar mi cocina u otro espacio.";
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
@@ -145,7 +147,6 @@
     var items = $$(".gallery__item", gallery);
     var filters = $$(".filter");
     var empty = $(".gallery-empty");
-    var ba = $("[data-ba-section]");
 
     var applyFilter = function (cat) {
       var shown = 0;
@@ -160,8 +161,7 @@
         it.classList.toggle("is-hidden", !show);
         if (show) shown++;
       });
-      if (ba) ba.hidden = !(cat === "todos" || cat === "antes-despues");
-      if (empty) empty.hidden = shown > 0 || cat === "antes-despues";
+      if (empty) empty.hidden = shown > 0;
       gallery.hidden = shown === 0;
     };
     filters.forEach(function (f) {
@@ -171,8 +171,17 @@
         history.replaceState(null, "", cat === "todos" ? location.pathname : "#" + cat);
       });
     });
-    var initial = location.hash.replace("#", "");
-    applyFilter(filters.some(function (f) { return f.getAttribute("data-filter") === initial; }) ? initial : "todos");
+    var fromHash = function () {
+      var h = location.hash.replace("#", "");
+      applyFilter(filters.some(function (f) { return f.getAttribute("data-filter") === h; }) ? h : "todos");
+    };
+    fromHash();
+    // Submenú "Proyectos" usado estando ya en la página
+    window.addEventListener("hashchange", function () {
+      fromHash();
+      var bar = $(".filters");
+      if (bar) bar.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     /* Lightbox */
     var lb = $(".lightbox");
@@ -307,6 +316,81 @@
       form.hidden = true;
       $(".form-success").classList.add("is-visible");
     });
+  }
+
+  /* ---------- Formulario "Diseña con IA" → WhatsApp con código único ---------- */
+  var iaForm = $("#ia-form");
+  if (iaForm) {
+    var iaErr = function (name, msg) {
+      var field = $('[data-field="' + name + '"]', iaForm);
+      if (!field) return;
+      field.classList.toggle("has-error", !!msg);
+      if (msg) $(".field__error", field).textContent = msg;
+    };
+    // Código tipo INS-IA-2612-7K3P9 (año+mes y 5 caracteres aleatorios)
+    var makeCode = function () {
+      var abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
+      var rnd = new Uint32Array(5);
+      window.crypto.getRandomValues(rnd);
+      for (var i = 0; i < 5; i++) out += abc[rnd[i] % abc.length];
+      var d = new Date();
+      return "INS-IA-" + String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + out;
+    };
+    iaForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = new FormData(iaForm);
+      var nombre = (data.get("nombre") || "").trim();
+      var whatsapp = (data.get("whatsapp") || "").replace(/[^\d+]/g, "");
+      var distrito = (data.get("distrito") || "").trim();
+      var espacio = data.get("espacio");
+      var phoneOk = /^(\+?51)?9\d{8}$/.test(whatsapp);
+      iaErr("nombre", nombre.length < 2 ? "Ingresa tu nombre." : "");
+      iaErr("whatsapp", phoneOk ? "" : "Ingresa un celular válido (9 dígitos, empieza con 9).");
+      iaErr("distrito", distrito ? "" : "Indica tu ciudad o distrito.");
+      iaErr("espacio", espacio ? "" : "Selecciona un espacio.");
+      if (nombre.length < 2 || !phoneOk || !distrito || !espacio) {
+        var first = $(".has-error input", iaForm);
+        if (first) first.focus();
+        return;
+      }
+      var code = makeCode();
+      var idea = (data.get("mensaje") || "").trim();
+      var msg = WA_IA_MSG + "\n\n" +
+        "• Código: " + code + "\n" +
+        "• Nombre: " + nombre + "\n" +
+        "• WhatsApp: " + whatsapp + "\n" +
+        "• Ciudad / Distrito: " + distrito + "\n" +
+        "• Espacio: " + espacio +
+        (idea ? "\n• Idea: " + idea : "");
+      var link = waLink(msg);
+      track("generate_lead", { form: "disena_con_ia", espacio: espacio });
+      window.open(link, "_blank", "noopener");
+      $("[data-ia-code]").textContent = code;
+      $("[data-ia-wa-again]").setAttribute("href", link);
+      iaForm.hidden = true;
+      $(".form-success").classList.add("is-visible");
+    });
+  }
+
+  /* ---------- Franja parallax ---------- */
+  var plx = $$(".parallax");
+  if (plx.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var ticking = false;
+    var movePlx = function () {
+      ticking = false;
+      var vh = window.innerHeight;
+      plx.forEach(function (sec) {
+        var r = sec.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > vh) return;
+        var p = (vh - r.top) / (vh + r.height) * 2 - 1; // -1 entra por abajo → 1 sale por arriba
+        $(".parallax__bg", sec).style.transform = "translate3d(0," + (p * r.height * 0.13).toFixed(1) + "px,0)";
+      });
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(movePlx); }
+    }, { passive: true });
+    window.addEventListener("resize", movePlx);
+    movePlx();
   }
 
   /* ---------- Animaciones de entrada ---------- */
