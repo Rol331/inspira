@@ -635,3 +635,76 @@ body.nav-open { overflow: hidden; }
 .ba--pro.is-hint .ba__before, .ba--pro.is-hint .ba__handle { transition: clip-path .7s var(--ease), left .7s var(--ease); }
 @media (min-width: 768px) { .ba-card__cap { padding: 20px 26px; } }
 .ba-section.is-alone { margin-top: 8px; }
+
+/* =========================================================
+   Pulido responsive (móvil y tablet)
+   ========================================================= */
+@media (max-width: 767px) {
+  /* Ritmo vertical más compacto */
+  .section { padding: 52px 0; }
+  .section-head { margin-bottom: 1.75rem; }
+  .page-hero { padding: 64px 0 44px; }
+  .page-hero h1 { font-size: clamp(1.9rem, 8.5vw, 2.4rem); }
+  .page-hero p { font-size: 1rem; }
+
+  /* Hero: botones del mismo ancho, sin flechas (quedan los puntos) */
+  .hero__actions { flex-direction: column; align-items: stretch; max-width: 340px; }
+  .hero__actions .btn { width: 100%; }
+  .hero__arrows { display: none; }
+  .hero__controls { bottom: 24px; }
+
+  /* Franja parallax */
+  .parallax { height: 260px; }
+  .parallax__title { font-size: 1.7rem; }
+  .parallax__kicker { font-size: .7rem; letter-spacing: .12em; }
+
+  /* Filtros de Proyectos: en varias filas, centrados */
+  .filters { flex-wrap: wrap; justify-content: center; overflow: visible; gap: 8px; margin-bottom: 24px; }
+  .filter { padding: 9px 14px; font-size: .85rem; }
+
+  /* Antes y Después */
+  .ba-section { margin-top: 52px; }
+  .ba-section__head { margin-bottom: 24px; }
+  .ba-section__title { font-size: 2.1rem; }
+  .ba-section__sub { font-size: .95rem; }
+  .ba-list { gap: 24px; }
+  .ba-card__cap { padding: 14px 16px; gap: 12px; }
+  .ba-card__n { width: 36px; height: 36px; font-size: .8rem !important; }
+  .ba--pro .ba__handle::after { width: 42px; height: 42px; background-size: 22px; }
+  .ba--pro .ba__label { bottom: 10px; padding: 5px 10px; font-size: .66rem; }
+  .ba--pro .ba__label--before { left: 10px; } .ba--pro .ba__label--after { right: 10px; }
+
+  /* Tarjetas y bandas */
+  .cta-band { padding: 40px 20px; border-radius: 18px; }
+  .cta-band__actions { flex-direction: column; align-items: stretch; }
+  .cta-band__actions .btn { width: 100%; }
+  .form-card { padding: 24px 18px; border-radius: 16px; }
+
+  /* Footer compacto: marca arriba, enlaces en dos columnas */
+  .footer { padding-top: 52px; }
+  .footer__grid { grid-template-columns: 1fr 1fr; gap: 32px 20px; }
+  .footer__grid > div:first-child, .footer__grid > div:last-child { grid-column: 1 / -1; }
+  .footer h4 { margin-bottom: .9rem; }
+  .footer__links { gap: 8px; font-size: .92rem; }
+  .footer__bottom { margin-top: 36px; padding: 18px 0 92px; flex-direction: column; gap: 4px; }
+
+  /* WhatsApp flotante más discreto */
+  .wa-float { width: 54px; height: 54px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .wa-float svg { width: 28px; height: 28px; }
+  .wa-float__tip { display: none; }
+}
+
+/* Tablet: dos columnas en el footer en lugar de una o cuatro apretadas */
+@media (min-width: 768px) and (max-width: 991px) {
+  .footer__grid { grid-template-columns: 1fr 1fr; }
+  .section { padding: 80px 0; }
+}
+
+/* Evita desbordes horizontales en pantallas pequeñas */
+html, body { overflow-x: clip; }
+img, iframe, video { max-width: 100%; }
+/* Tarjetas de 3: una columna en móvil y 3 desde tablet (sin tarjeta huérfana) */
+@media (min-width: 640px) and (max-width: 767px) { .grid-3 { grid-template-columns: 1fr; } }
+@media (min-width: 768px) and (max-width: 991px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+}
