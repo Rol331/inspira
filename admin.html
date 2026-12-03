@@ -7,94 +7,225 @@
   <title>Administrador · Inspira</title>
   <link rel="icon" href="assets/img/favicon-32.png" type="image/png">
   <style>
-    :root { --blue: #1170d2; --blue-d: #0b56a4; --ink: #151a1e; --gray: #6b7680; --line: #e3e7eb; --bg: #f3f5f7; }
+    :root { --dark: #1d2327; --dark-2: #2c3338; --blue: #1170d2; --blue-d: #0b56a4; --ink: #1d2327; --gray: #646970; --line: #c3c4c7; --bg: #f0f0f1; --ok: #008a20; --warn: #b45309; }
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
-    body { display: flex; flex-direction: column; font: 14px/1.4 Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+    body { font: 13px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; color: var(--ink); background: var(--bg); }
     button, input { font: inherit; color: inherit; }
+    a { color: var(--blue); }
+    [hidden] { display: none !important; }
 
-    .bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
-    .brand img { height: 30px; width: auto; }
-    .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
-    .tab { padding: 7px 12px; border: 0; border-radius: 8px; background: none; font-weight: 600; color: var(--gray); cursor: pointer; }
-    .tab:hover { background: var(--bg); color: var(--ink); }
-    .tab.is-active { background: var(--blue); color: #fff; }
-    .tools { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
-    .btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 600; cursor: pointer; }
-    .btn:hover { border-color: #c5ccd3; }
-    .btn--primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    /* ----- Barra superior ----- */
+    .adminbar { position: fixed; inset: 0 0 auto 0; height: 46px; z-index: 5; display: flex; align-items: center; gap: 16px; padding: 0 14px; background: var(--dark); color: #f0f0f1; }
+    .adminbar__site { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 14px; }
+    .adminbar__site img { height: 26px; width: auto; }
+    .adminbar a { color: #c3c4c7; text-decoration: none; }
+    .adminbar a:hover { color: #72aee6; }
+    .adminbar__right { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+    .status { display: inline-flex; align-items: center; gap: 7px; color: #c3c4c7; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #68de7c; }
+    .status.is-dirty { color: #f5c26b; font-weight: 600; }
+    .status.is-dirty::before { background: #f0b849; }
+
+    /* ----- Menú lateral ----- */
+    .menu { position: fixed; inset: 46px auto 0 0; width: 190px; z-index: 4; padding: 10px 0; background: var(--dark); overflow-y: auto; }
+    .menu a { display: flex; align-items: center; gap: 10px; padding: 9px 14px; color: #f0f0f1; text-decoration: none; font-size: 14px; }
+    .menu a svg { width: 18px; height: 18px; flex: none; opacity: .65; }
+    .menu a:hover { background: var(--dark-2); color: #72aee6; }
+    .menu a.is-active { background: var(--blue); color: #fff; }
+    .menu a.is-active svg { opacity: 1; }
+    .menu__sub { background: var(--dark-2); padding: 5px 0; }
+    .menu__sub a { padding: 5px 14px 5px 42px; font-size: 13px; color: #c3c4c7; }
+    .menu__sub a.is-active { background: none; color: #fff; font-weight: 600; }
+    .menu__sep { height: 1px; margin: 8px 0; background: #3c434a; }
+
+    /* ----- Contenido ----- */
+    .content { position: fixed; inset: 46px 0 0 190px; overflow: auto; }
+    .view { padding: 18px 22px 60px; max-width: 1180px; }
+    h1 { font-size: 23px; font-weight: 400; margin: 6px 0 16px; }
+    h2 { font-size: 14px; margin: 0; }
+    .muted { color: var(--gray); }
+
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--blue); border-radius: 3px; background: #f6f7f7; color: var(--blue); font-weight: 500; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    .btn:hover { background: #eaf2fb; }
+    .btn--primary { background: var(--blue); color: #fff; }
     .btn--primary:hover { background: var(--blue-d); border-color: var(--blue-d); }
-    .btn.is-on { background: #e8f1fb; border-color: var(--blue); color: var(--blue-d); }
-    .btn[hidden] { display: none; }
-    .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-    .seg button { padding: 8px 11px; border: 0; background: #fff; font-weight: 600; color: var(--gray); cursor: pointer; }
-    .seg button.is-active { background: var(--ink); color: #fff; }
-    .status { font-size: 13px; color: var(--gray); min-width: 130px; text-align: right; }
-    .status.is-dirty { color: #b45309; font-weight: 600; }
+    .btn--danger { border-color: #b32d2e; color: #b32d2e; }
+    .btn--danger:hover { background: #fcf0f1; }
+    .btn:disabled { opacity: .6; cursor: default; }
+    .link { padding: 0; border: 0; background: none; color: var(--blue); cursor: pointer; text-decoration: underline; }
+    .link--danger { color: #b32d2e; }
 
-    .hint { padding: 7px 16px; background: #e8f1fb; color: #0b3f78; font-size: 13px; border-bottom: 1px solid #cfe1f5; }
-    .stage { flex: 1; min-height: 0; display: flex; justify-content: center; }
-    .stage iframe { width: 100%; height: 100%; border: 0; background: #fff; }
-    .stage.is-mobile { padding: 16px 0; }
-    .stage.is-mobile iframe { width: 390px; border-radius: 18px; box-shadow: 0 8px 40px rgba(0,0,0,.2); }
+    .box { background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 1px rgba(0,0,0,.04); }
+    .box__head { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+    .box__body { padding: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 18px; }
+    .welcome { padding: 22px 24px; margin-bottom: 18px; background: var(--dark); color: #f0f0f1; border-radius: 4px; }
+    .welcome h2 { font-size: 21px; font-weight: 500; margin-bottom: 6px; }
+    .welcome p { margin: 0 0 14px; color: #c3c4c7; font-size: 14px; max-width: 640px; }
+    .glance { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .glance strong { font-weight: 600; }
+    ol.steps { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 
-    dialog { width: min(480px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-    dialog::backdrop { background: rgba(10,18,22,.55); }
-    .dlg { padding: 20px; display: grid; gap: 14px; }
-    .dlg h2 { margin: 0; font-size: 17px; }
-    .dlg__preview { display: grid; place-items: center; height: 220px; border-radius: 10px; overflow: hidden;
-      background: repeating-conic-gradient(#eceff2 0% 25%, #fff 0% 50%) 50% / 20px 20px; }
-    .dlg__preview img { max-width: 100%; max-height: 220px; object-fit: contain; }
-    .dlg label { display: grid; gap: 5px; font-weight: 600; font-size: 13px; }
-    .dlg input[type="text"] { padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font-weight: 400; }
-    .dlg small { color: var(--gray); font-weight: 400; }
-    .dlg__row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .dlg__row .btn--primary { margin-left: auto; }
-    .dlg__error { margin: 0; color: #b91c1c; font-size: 13px; }
+    table.list { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--line); }
+    table.list th, table.list td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #e2e4e7; vertical-align: top; }
+    table.list th { font-weight: 600; background: #fff; border-bottom: 1px solid var(--line); }
+    table.list tr:nth-child(even) td { background: #f6f7f7; }
+    table.list .title { font-weight: 600; font-size: 14px; text-decoration: none; }
+    table.list .actions { display: flex; gap: 10px; font-size: 12px; margin-top: 3px; }
+    .badge { display: inline-block; padding: 1px 8px; border-radius: 10px; background: #e5f0fb; color: var(--blue-d); font-weight: 600; font-size: 12px; }
+    .badge--none { background: #f0f0f1; color: var(--gray); font-weight: 400; }
 
-    .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); max-width: min(620px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 10px;
-      background: var(--ink); color: #fff; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 10; }
+    /* ----- Editor de página ----- */
+    .editor { position: absolute; inset: 0; display: flex; }
+    .editor__form { width: 44%; min-width: 380px; max-width: 620px; overflow-y: auto; padding: 18px 18px 80px 22px; }
+    .editor__head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .editor__head h1 { margin: 0 auto 0 0; }
+    .search { width: 100%; padding: 7px 10px; margin-bottom: 12px; border: 1px solid #8c8f94; border-radius: 3px; background: #fff; }
+    .editor__preview { flex: 1; min-width: 0; display: flex; flex-direction: column; border-left: 1px solid var(--line); background: #dcdcde; }
+    .preview__bar { display: flex; align-items: center; gap: 10px; padding: 7px 12px; background: #fff; border-bottom: 1px solid var(--line); }
+    .preview__bar strong { margin-right: auto; }
+    .seg { display: flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; }
+    .seg button { padding: 4px 10px; border: 0; background: #fff; cursor: pointer; color: var(--gray); }
+    .seg button.is-active { background: var(--dark); color: #fff; }
+    .preview__stage { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+    .preview__stage iframe { position: absolute; top: 0; left: 0; border: 0; background: #fff; transform-origin: 0 0; }
+    .preview__stage.is-mobile iframe { top: 14px; left: 50%; margin-left: -195px; border-radius: 16px; box-shadow: 0 6px 30px rgba(0,0,0,.25); }
+
+    details.postbox { margin-bottom: 12px; background: #fff; border: 1px solid var(--line); box-shadow: 0 1px 1px rgba(0,0,0,.04); }
+    details.postbox > summary { display: flex; align-items: center; gap: 8px; padding: 10px 14px; font-weight: 600; font-size: 14px; cursor: pointer; list-style: none; }
+    details.postbox > summary::-webkit-details-marker { display: none; }
+    details.postbox > summary::after { content: "▾"; margin-left: auto; color: var(--gray); }
+    details.postbox[open] > summary { border-bottom: 1px solid var(--line); }
+    details.postbox[open] > summary::after { content: "▴"; }
+    details.postbox > summary .count { white-space: nowrap; font-weight: 400; font-size: 12px; color: var(--gray); }
+    .postbox__body { padding: 4px 14px 12px; }
+
+    .field { padding: 10px 0 10px 10px; margin-left: -10px; border-left: 3px solid transparent; }
+    .field + .field { border-top: 1px solid #f0f0f1; }
+    .field.is-mod { border-left-color: var(--blue); }
+    .field.is-target { background: #fff8e5; }
+    .field__head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+    .field__head label { font-weight: 600; margin-right: auto; }
+    .field__mod { font-size: 11px; color: var(--blue-d); }
+    .rich, .field input[type="text"] { width: 100%; padding: 7px 9px; border: 1px solid #8c8f94; border-radius: 3px; background: #fff; font-size: 14px; line-height: 1.45; }
+    .rich { min-height: 34px; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .rich:focus, .field input[type="text"]:focus, .search:focus { border-color: var(--blue); box-shadow: 0 0 0 1px var(--blue); outline: 0; }
+    .rich .accent { color: var(--blue); font-style: italic; }
+    .rich small { display: block; color: var(--gray); }
+    .rich svg { width: 1em; height: 1em; vertical-align: -2px; margin-right: 4px; }
+    .imgfield { display: flex; gap: 12px; }
+    .imgfield__thumb { width: 132px; height: 92px; flex: none; border: 1px solid var(--line); border-radius: 3px; object-fit: cover;
+      background: repeating-conic-gradient(#eceff2 0% 25%, #fff 0% 50%) 50% / 16px 16px; }
+    .imgfield__thumb.is-logo { object-fit: contain; }
+    .imgfield__side { flex: 1; min-width: 0; display: grid; gap: 7px; align-content: start; }
+    .imgfield__side small { color: var(--gray); }
+    .field__error { margin: 0; color: #b32d2e; }
+    .loading { padding: 30px 0; color: var(--gray); }
+
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); max-width: min(640px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 4px; border-left: 4px solid #68de7c;
+      background: var(--dark); color: #fff; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 10; }
     .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1000px) {
+      .menu { width: 52px; } .menu a span, .menu__sub { display: none; } .content { left: 52px; }
+      .editor__preview { display: none; } .editor__form { width: 100%; max-width: none; }
+    }
   </style>
 </head>
 <body>
-  <header class="bar">
-    <div class="brand"><img src="assets/img/logo.webp" alt="Inspira"><span>Administrador</span></div>
-    <nav class="tabs" id="tabs" aria-label="Páginas"></nav>
-    <div class="tools">
-      <div class="seg" role="group" aria-label="Vista previa">
-        <button type="button" data-view="desktop" class="is-active">Escritorio</button>
-        <button type="button" data-view="mobile">Móvil</button>
-      </div>
-      <span class="status" id="status">Sin cambios</span>
-      <button class="btn" type="button" id="btn-reset" title="Vuelve esta página a su contenido original">Restaurar página</button>
-      <button class="btn" type="button" id="btn-folder" hidden>Conectar carpeta del sitio</button>
-      <button class="btn btn--primary" type="button" id="btn-save">Guardar</button>
+  <header class="adminbar">
+    <div class="adminbar__site"><img src="assets/img/logo-light.webp" alt=""><span>Inspira · Administrador</span></div>
+    <a href="index.html" target="_blank" rel="noopener">Ver sitio ↗</a>
+    <div class="adminbar__right">
+      <span class="status" id="status">Todo guardado</span>
+      <button class="btn btn--primary" type="button" id="btn-save">Guardar cambios</button>
     </div>
   </header>
-  <div class="hint">Haz clic sobre cualquier <strong>texto</strong> para escribir encima. Usa el botón azul <strong>«Cambiar imagen»</strong> que aparece sobre cada foto. El menú y el pie se editan una sola vez y cambian en todas las páginas. Al terminar pulsa <strong>Guardar</strong>.</div>
 
-  <main class="stage" id="stage"><iframe id="frame" title="Vista previa de la página"></iframe></main>
+  <nav class="menu" id="menu" aria-label="Administración">
+    <a href="#/escritorio" data-route="escritorio"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg><span>Escritorio</span></a>
+    <a href="#/paginas" data-route="paginas"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v15H6V2zm8 1.5V8h4.5L14 3.5zM8 12v2h10v-2H8zm0 4v2h10v-2H8z"/></svg><span>Páginas</span></a>
+    <div class="menu__sub" id="menu-pages"></div>
+    <a href="#/global" data-route="global"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 4h18v4H3V4zm0 6h18v4H3v-4zm0 6h18v4H3v-4z"/></svg><span>Encabezado y pie</span></a>
+    <div class="menu__sep"></div>
+    <a href="#/ajustes" data-route="ajustes"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.4 13a7.5 7.5 0 000-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 00-1.7-1L15 3h-4l-.4 2.9a7.6 7.6 0 00-1.7 1l-2.5-1-2 3.5L6.600 11a7.500 7.500 0 000 2l-2.100 1.600 2 3.500 2.500-1c.5.4 1.100.7 1.700 1L11 21h4l.4-2.900c.6-.300 1.200-.600 1.700-1l2.500 1 2-3.500L19.400 13zM13 15.500a3.500 3.500 0 110-7 3.500 3.500 0 010 7z"/></svg><span>Ajustes</span></a>
+  </nav>
 
-  <dialog id="dlg">
-    <div class="dlg">
-      <h2 id="dlg-title">Cambiar imagen</h2>
-      <div class="dlg__preview"><img id="dlg-img" alt=""></div>
-      <p class="dlg__error" id="dlg-error" hidden></p>
-      <label id="dlg-alt-wrap">Descripción de la imagen
-        <input type="text" id="dlg-alt" autocomplete="off">
-        <small>La leen Google y los lectores de pantalla. Ej.: «Cocina blanca con isla de mármol».</small>
-      </label>
-      <input type="file" id="dlg-file" accept="image/*" hidden>
-      <div class="dlg__row">
-        <button class="btn" type="button" id="dlg-pick">Elegir otra imagen…</button>
-        <button class="btn" type="button" id="dlg-restore">Restaurar original</button>
-        <button class="btn btn--primary" type="button" id="dlg-done">Listo</button>
+  <main class="content">
+    <!-- Escritorio -->
+    <section class="view" id="view-escritorio" hidden>
+      <h1>Escritorio</h1>
+      <div class="welcome">
+        <h2>Te damos la bienvenida al administrador de Inspira</h2>
+        <p>Desde aquí cambias los textos y las fotos de cada página del sitio. Todo se guarda en un solo archivo.</p>
+        <a class="btn btn--primary" href="#/paginas">Editar páginas</a>
       </div>
-    </div>
-  </dialog>
+      <div class="grid">
+        <div class="box"><div class="box__head"><h2>De un vistazo</h2></div><div class="box__body"><ul class="glance" id="glance"></ul></div></div>
+        <div class="box"><div class="box__head"><h2>Cómo publicar los cambios</h2></div><div class="box__body">
+          <ol class="steps">
+            <li>Edita los textos e imágenes en <a href="#/paginas">Páginas</a>.</li>
+            <li>Pulsa <strong>Guardar cambios</strong> (arriba a la derecha).</li>
+            <li>Sube la carpeta del sitio al hosting (git push). En uno o dos minutos se ve en la web.</li>
+          </ol>
+        </div></div>
+      </div>
+    </section>
 
+    <!-- Páginas -->
+    <section class="view" id="view-paginas" hidden>
+      <h1>Páginas</h1>
+      <table class="list">
+        <thead><tr><th>Título</th><th>Archivo</th><th>Estado</th></tr></thead>
+        <tbody id="pages-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Editor -->
+    <section class="editor" id="view-editar" hidden>
+      <div class="editor__form" id="form-scroll">
+        <div class="editor__head">
+          <h1 id="edit-title">Editar página</h1>
+          <button class="btn btn--danger" type="button" id="btn-reset">Restaurar originales</button>
+        </div>
+        <input class="search" type="search" id="search" placeholder="Buscar un texto en esta página…" autocomplete="off">
+        <div id="form"></div>
+      </div>
+      <div class="editor__preview">
+        <div class="preview__bar">
+          <strong>Vista previa</strong>
+          <span class="muted">Haz clic en un texto o foto para abrir su campo</span>
+          <div class="seg" role="group" aria-label="Tamaño de la vista previa">
+            <button type="button" data-view="desktop" class="is-active">Escritorio</button>
+            <button type="button" data-view="mobile">Móvil</button>
+          </div>
+        </div>
+        <div class="preview__stage" id="stage"><iframe id="frame" title="Vista previa"></iframe></div>
+      </div>
+    </section>
+
+    <!-- Ajustes -->
+    <section class="view" id="view-ajustes" hidden>
+      <h1>Ajustes</h1>
+      <div class="grid">
+        <div class="box"><div class="box__head"><h2>Carpeta del sitio</h2></div><div class="box__body">
+          <p style="margin-top:0" id="folder-text"></p>
+          <button class="btn" type="button" id="btn-folder">Conectar carpeta del sitio</button>
+        </div></div>
+        <div class="box"><div class="box__head"><h2>Copia de seguridad</h2></div><div class="box__body">
+          <p style="margin-top:0">Descarga el archivo <code>contenido.js</code> con todo el contenido actual (incluidos los cambios sin guardar).</p>
+          <button class="btn" type="button" id="btn-export">Descargar contenido.js</button>
+        </div></div>
+        <div class="box"><div class="box__head"><h2>Restaurar todo el sitio</h2></div><div class="box__body">
+          <p style="margin-top:0">Quita todos los cambios hechos desde el administrador y deja el sitio con sus textos e imágenes originales.</p>
+          <button class="btn btn--danger" type="button" id="btn-reset-all">Restaurar todo</button>
+        </div></div>
+      </div>
+    </section>
+  </main>
+
+  <input type="file" id="file" accept="image/*" hidden>
   <div class="toast" id="toast" role="status"></div>
 
   <script src="assets/js/contenido.js"></script>
@@ -108,7 +239,7 @@
     ];
     var FILE = ["assets", "js", "contenido.js"];   // el único archivo donde se guarda todo
     var IMG_DIR = ["assets", "img", "admin"];      // imágenes nuevas (solo con carpeta conectada)
-    var MAX_SIDE = 1800;
+    var MAX_SIDE = 1800, DESKTOP_W = 1280;
 
     var $ = function (id) { return document.getElementById(id); };
     var frame = $("frame");
@@ -116,16 +247,27 @@
     // Borrador: copia de lo guardado + cambios de esta sesión
     var saved = window.INSPIRA_CONTENIDO || {};
     var draft = { version: 1, actualizado: saved.actualizado || "", global: clone(saved.global), paginas: clone(saved.paginas) };
-    var previews = {};   // ruta de imagen recién guardada → data URL (aún no publicada)
-    var current = "index", dirty = 0, dir = null;
+    var previews = {};          // ruta de imagen recién guardada → data URL (aún no publicada)
+    var dirty = false, dir = null;
+    var mode = null;            // qué se edita: nombre de página o "global"
+    var units = {}, fields = {}; // campos del editor abierto, por id
 
     function clone(o) { return JSON.parse(JSON.stringify(o || {})); }
+    function el(tag, cls, text) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      return e;
+    }
+    function pageTitle(p) { for (var i = 0; i < PAGES.length; i++) if (PAGES[i][0] === p) return PAGES[i][1]; return p; }
+    function countOf(st) { return Object.keys(st || {}).length; }
 
     /* ---------- Estado ---------- */
-    function setStatus() {
+    function setDirty(v) {
+      dirty = v;
       var s = $("status");
-      s.textContent = dirty ? "Cambios sin guardar" : "Sin cambios";
-      s.classList.toggle("is-dirty", dirty > 0);
+      s.textContent = dirty ? "Cambios sin guardar" : "Todo guardado";
+      s.classList.toggle("is-dirty", dirty);
     }
     var toastTimer;
     function toast(msg, ms) {
@@ -143,12 +285,11 @@
       if (!draft.paginas[scope] && create) draft.paginas[scope] = {};
       return draft.paginas[scope] || {};
     }
-    function setValue(scope, key, value) {
-      var st = store(scope, value != null);
-      if (value == null) delete st[key]; else st[key] = value;
-      if (scope !== "global" && draft.paginas[scope] && !Object.keys(draft.paginas[scope]).length) delete draft.paginas[scope];
-      dirty++;
-      setStatus();
+    function setValue(u, value) {
+      var st = store(u.scope, value != null);
+      if (value == null) delete st[u.key]; else st[u.key] = value;
+      if (u.scope !== "global" && draft.paginas[u.scope] && !countOf(draft.paginas[u.scope])) delete draft.paginas[u.scope];
+      setDirty(true);
     }
     // Lo que ve la vista previa: las imágenes guardadas en esta sesión aún no están publicadas
     function forView(v) {
@@ -160,66 +301,305 @@
       Object.keys(st || {}).forEach(function (k) { out[k] = forView(st[k]); });
       return out;
     }
-    function post(msg) { msg.inspira = true; frame.contentWindow.postMessage(msg, "*"); }
+    function post(msg) { msg.inspira = true; if (frame.contentWindow) frame.contentWindow.postMessage(msg, "*"); }
 
-    /* ---------- Páginas ---------- */
+    /* ---------- Navegación ---------- */
     PAGES.forEach(function (p) {
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "tab"; b.textContent = p[1]; b.dataset.page = p[0];
-      b.addEventListener("click", function () { open(p[0]); });
-      $("tabs").appendChild(b);
+      var a = el("a", "", p[1]);
+      a.href = "#/editar/" + p[0];
+      a.dataset.route = "editar/" + p[0];
+      $("menu-pages").appendChild(a);
     });
-    function open(page) {
-      current = page;
-      document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("is-active", t.dataset.page === page); });
-      frame.src = page + ".html?editar=1";
-    }
-    document.querySelectorAll("[data-view]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        document.querySelectorAll("[data-view]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
-        $("stage").classList.toggle("is-mobile", b.dataset.view === "mobile");
+
+    function route() {
+      var r = location.hash.replace(/^#\/?/, "") || "escritorio";
+      var parts = r.split("/"), view = parts[0];
+      if (view === "editar" && !PAGES.some(function (p) { return p[0] === parts[1]; })) { view = "paginas"; r = "paginas"; }
+      if (["escritorio", "paginas", "editar", "global", "ajustes"].indexOf(view) < 0) { view = "escritorio"; r = "escritorio"; }
+      document.querySelectorAll("#menu a").forEach(function (a) {
+        a.classList.toggle("is-active", a.dataset.route === r || (a.dataset.route === "paginas" && view === "editar"));
       });
-    });
+      var editing = view === "editar" || view === "global";
+      ["escritorio", "paginas", "ajustes"].forEach(function (v) { $("view-" + v).hidden = v !== view; });
+      $("view-editar").hidden = !editing;
+      if (view === "escritorio") renderDashboard();
+      if (view === "paginas") renderPages();
+      if (view === "ajustes") showFolder();
+      if (editing) openEditor(view === "global" ? "global" : parts[1]);
+    }
+    window.addEventListener("hashchange", route);
+
+    function renderDashboard() {
+      var total = countOf(draft.global);
+      Object.keys(draft.paginas).forEach(function (p) { total += countOf(draft.paginas[p]); });
+      var when = draft.actualizado ? new Date(draft.actualizado).toLocaleString("es-PE", { dateStyle: "long", timeStyle: "short" }) : "todavía no se ha guardado nada";
+      var g = $("glance");
+      g.innerHTML = "";
+      [["Páginas", PAGES.length], ["Textos e imágenes cambiados", total], ["Último guardado", when],
+       ["Carpeta del sitio", dir ? "conectada (" + dir.name + ")" : "sin conectar"]].forEach(function (row) {
+        var li = el("li");
+        li.appendChild(el("strong", "", row[0] + ": "));
+        li.appendChild(document.createTextNode(row[1]));
+        g.appendChild(li);
+      });
+    }
+
+    function renderPages() {
+      var body = $("pages-body");
+      body.innerHTML = "";
+      PAGES.concat([["global", "Encabezado y pie (todas las páginas)"]]).forEach(function (p) {
+        var isGlobal = p[0] === "global", href = isGlobal ? "#/global" : "#/editar/" + p[0];
+        var n = countOf(isGlobal ? draft.global : draft.paginas[p[0]]);
+        var tr = el("tr"), td = el("td");
+        var a = el("a", "title", p[1]); a.href = href; td.appendChild(a);
+        var actions = el("div", "actions");
+        var e1 = el("a", "", "Editar"); e1.href = href; actions.appendChild(e1);
+        if (!isGlobal) { var e2 = el("a", "", "Ver"); e2.href = p[0] + ".html"; e2.target = "_blank"; e2.rel = "noopener"; actions.appendChild(e2); }
+        td.appendChild(actions);
+        tr.appendChild(td);
+        tr.appendChild(el("td", "muted", isGlobal ? "—" : p[0] + ".html"));
+        var td3 = el("td");
+        td3.appendChild(el("span", "badge" + (n ? "" : " badge--none"), n ? n + (n === 1 ? " cambio" : " cambios") : "Original"));
+        tr.appendChild(td3);
+        body.appendChild(tr);
+      });
+    }
+
+    /* ---------- Editor ---------- */
+    function openEditor(m) {
+      $("edit-title").textContent = m === "global" ? "Encabezado y pie" : "Editar página: " + pageTitle(m);
+      fitPreview();
+      if (m === mode) return;
+      mode = m;
+      units = {}; fields = {};
+      $("search").value = "";
+      $("form").innerHTML = "";
+      $("form").appendChild(el("p", "loading", "Cargando campos…"));
+      frame.src = (m === "global" ? "index" : m) + ".html?editar=1";
+    }
+    function reloadEditor() { var m = mode; mode = null; openEditor(m); }
+
+    function valueOf(u) { return store(u.scope)[u.key]; }
+    function markField(u) {
+      var f = fields[u.id], mod = valueOf(u) != null;
+      f.root.classList.toggle("is-mod", mod);
+      f.restore.hidden = !mod;
+      f.tag.hidden = !mod;
+    }
+
+    function buildForm(list) {
+      var form = $("form"), groups = [], byName = {};
+      form.innerHTML = "";
+      list.forEach(function (u) {
+        if ((u.scope === "global") !== (mode === "global")) return;
+        units[u.id] = u;
+        if (!byName[u.group]) { byName[u.group] = { name: u.group, items: [] }; groups.push(byName[u.group]); }
+        byName[u.group].items.push(u);
+      });
+      groups.sort(function (a, b) { return (a.name === "Otros textos") - (b.name === "Otros textos"); });
+      groups.forEach(function (g, i) {
+        var box = el("details", "postbox");
+        box.open = i === 0;
+        var sum = el("summary", "", g.name);
+        sum.appendChild(el("span", "count", g.items.length + (g.items.length === 1 ? " campo" : " campos")));
+        box.appendChild(sum);
+        var body = el("div", "postbox__body");
+        g.items.forEach(function (u) { body.appendChild(u.kind === "img" || u.kind === "bg" ? imageField(u) : textField(u)); });
+        box.appendChild(body);
+        form.appendChild(box);
+      });
+      if (!groups.length) form.appendChild(el("p", "loading", "Esta página no tiene campos editables."));
+    }
+
+    function fieldShell(u) {
+      var root = el("div", "field"), head = el("div", "field__head");
+      head.appendChild(el("label", "", u.label));
+      var tag = el("span", "field__mod", "Modificado");
+      var restore = el("button", "link link--danger", "Restaurar");
+      restore.type = "button";
+      head.appendChild(tag);
+      head.appendChild(restore);
+      root.appendChild(head);
+      fields[u.id] = { root: root, restore: restore, tag: tag };
+      return root;
+    }
+
+    function textField(u) {
+      var root = fieldShell(u), f = fields[u.id];
+      var rich = el("div", "rich");
+      rich.contentEditable = "true";
+      rich.spellcheck = true;
+      rich.setAttribute("role", "textbox");
+      rich.setAttribute("aria-label", u.label);
+      var v = valueOf(u);
+      rich.innerHTML = typeof v === "string" ? v : u.original;
+      rich.addEventListener("input", function () {
+        var html = rich.innerHTML, value = html === u.original ? null : html;
+        setValue(u, value);
+        post({ type: "set", id: u.id, value: value });
+        markField(u);
+      });
+      rich.addEventListener("focus", function () { post({ type: "locate", id: u.id }); });
+      rich.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); document.execCommand("insertLineBreak"); }
+      });
+      rich.addEventListener("paste", function (e) {
+        e.preventDefault();
+        document.execCommand("insertText", false, e.clipboardData.getData("text/plain").replace(/\s*\n\s*/g, " "));
+      });
+      rich.addEventListener("drop", function (e) { e.preventDefault(); });
+      f.restore.addEventListener("click", function () {
+        rich.innerHTML = u.original;
+        setValue(u, null);
+        post({ type: "set", id: u.id, value: null });
+        markField(u);
+      });
+      f.focus = function () { rich.focus(); };
+      root.appendChild(rich);
+      markField(u);
+      return root;
+    }
+
+    function imageField(u) {
+      var root = fieldShell(u), f = fields[u.id];
+      var wrap = el("div", "imgfield");
+      var thumb = el("img", "imgfield__thumb" + (/Logo/.test(u.label) ? " is-logo" : ""));
+      thumb.alt = "";
+      var side = el("div", "imgfield__side");
+      var pick = el("button", "btn", "Cambiar imagen");
+      pick.type = "button";
+      var row = el("div"); row.appendChild(pick);
+      side.appendChild(row);
+      var err = el("p", "field__error"); err.hidden = true;
+      side.appendChild(err);
+      var alt = null;
+      if (u.kind === "img") {
+        alt = el("input"); alt.type = "text"; alt.autocomplete = "off";
+        alt.setAttribute("aria-label", "Descripción de la imagen");
+        alt.placeholder = "Descripción de la imagen";
+        side.appendChild(alt);
+        side.appendChild(el("small", "", "Descripción: la leen Google y los lectores de pantalla."));
+      }
+      function show() {
+        var v = valueOf(u) || {};
+        thumb.src = v.src ? forView(v).src : u.original.src;
+        if (alt) alt.value = typeof v.alt === "string" ? v.alt : u.original.alt;
+        markField(u);
+      }
+      function commit(v) {
+        // sin imagen propia y con la descripción original = sin cambios
+        if (!v.src && (v.alt == null || v.alt === u.original.alt)) v = null;
+        else if (v.alt === u.original.alt) delete v.alt;
+        setValue(u, v);
+        post({ type: "set", id: u.id, value: null });
+        if (v) post({ type: "set", id: u.id, value: forView(v) });
+        show();
+      }
+      pick.addEventListener("click", function () {
+        post({ type: "locate", id: u.id });
+        err.hidden = true;
+        chooseImage(function (dataUrl) {
+          var v = clone(valueOf(u) || {});
+          v.src = dataUrl;
+          commit(v);
+        }, function (name) {
+          err.textContent = "No se pudo leer «" + name + "». Usa una imagen JPG, PNG o WebP (las fotos HEIC del iPhone hay que exportarlas antes a JPG).";
+          err.hidden = false;
+        });
+      });
+      thumb.addEventListener("click", function () { post({ type: "locate", id: u.id }); });
+      if (alt) alt.addEventListener("input", function () {
+        var v = clone(valueOf(u) || {});
+        v.alt = alt.value;
+        commit(v);
+      });
+      f.restore.addEventListener("click", function () { commit({}); });
+      f.focus = function () { pick.focus(); };
+      wrap.appendChild(thumb);
+      wrap.appendChild(side);
+      root.appendChild(wrap);
+      show();
+      return root;
+    }
+
+    // Abre y resalta el campo elegido en la vista previa
+    var targetTimer;
+    function focusField(id) {
+      var f = fields[id];
+      if (!f) { toast(mode === "global" ? "Ese elemento pertenece a una página: edítalo desde Páginas." : "Ese elemento es del encabezado o del pie: edítalo en «Encabezado y pie».", 5000); return; }
+      $("search").value = ""; filterFields("");
+      f.root.closest("details").open = true;
+      f.root.scrollIntoView({ block: "center", behavior: "smooth" });
+      document.querySelectorAll(".field.is-target").forEach(function (x) { x.classList.remove("is-target"); });
+      f.root.classList.add("is-target");
+      clearTimeout(targetTimer);
+      targetTimer = setTimeout(function () { f.root.classList.remove("is-target"); }, 2500);
+      f.focus();
+    }
+
+    function filterFields(q) {
+      q = q.trim().toLowerCase();
+      document.querySelectorAll("#form details.postbox").forEach(function (box, i) {
+        var any = false;
+        box.querySelectorAll(".field").forEach(function (f) {
+          var hit = !q || f.textContent.toLowerCase().indexOf(q) > -1;
+          f.hidden = !hit;
+          if (hit) any = true;
+        });
+        box.hidden = !any;
+        if (q) box.open = any;
+      });
+    }
+    $("search").addEventListener("input", function () { filterFields(this.value); });
 
     window.addEventListener("message", function (e) {
       if (e.source !== frame.contentWindow || !e.data || !e.data.inspira) return;
       var m = e.data;
-      if (m.type === "ready") post({ type: "draft", global: mapView(draft.global), pagina: mapView(draft.paginas[m.page]) });
-      else if (m.type === "change") setValue(m.scope, m.key, m.value);
-      else if (m.type === "image") openImage(m);
+      if (m.type === "ready") {
+        buildForm(m.units);
+        post({ type: "draft", global: mapView(draft.global), pagina: mapView(draft.paginas[m.page]) });
+      } else if (m.type === "pick") {
+        focusField(m.id);
+      }
     });
 
     $("btn-reset").addEventListener("click", function () {
-      if (!draft.paginas[current]) { toast("Esta página ya tiene su contenido original."); return; }
-      if (!confirm("¿Volver esta página a sus textos e imágenes originales?\n(El menú y el pie no cambian.)")) return;
-      delete draft.paginas[current];
-      dirty++; setStatus();
-      open(current);
+      var isGlobal = mode === "global";
+      if (!countOf(isGlobal ? draft.global : draft.paginas[mode])) { toast("Aquí no hay cambios: ya se muestra el contenido original."); return; }
+      if (!confirm(isGlobal ? "¿Volver el encabezado y el pie a sus textos e imágenes originales?"
+                            : "¿Volver esta página a sus textos e imágenes originales?\n(El encabezado y el pie no cambian.)")) return;
+      if (isGlobal) draft.global = {}; else delete draft.paginas[mode];
+      setDirty(true);
+      reloadEditor();
+    });
+
+    /* ---------- Vista previa ---------- */
+    function fitPreview() {
+      var stage = $("stage"), w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      if (stage.classList.contains("is-mobile")) {
+        frame.style.transform = "none";
+        frame.style.width = "390px";
+        frame.style.height = Math.max(h - 28, 200) + "px";
+      } else {
+        var s = Math.min(1, w / DESKTOP_W);
+        frame.style.transform = "scale(" + s + ")";
+        frame.style.width = (w / s) + "px";
+        frame.style.height = (h / s) + "px";
+      }
+    }
+    window.addEventListener("resize", fitPreview);
+    document.querySelectorAll("[data-view]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-view]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+        $("stage").classList.toggle("is-mobile", b.dataset.view === "mobile");
+        fitPreview();
+      });
     });
 
     /* ---------- Imágenes ---------- */
-    var dlg = $("dlg"), target = null;
-
-    function openImage(m) {
-      target = m;
-      var v = store(m.scope)[m.key] || {};
-      $("dlg-title").textContent = "Cambiar " + m.label;
-      $("dlg-img").src = v.src ? forView(v).src : m.origSrc;
-      $("dlg-alt-wrap").hidden = m.kind === "bg";
-      $("dlg-alt").value = typeof v.alt === "string" ? v.alt : m.origAlt;
-      $("dlg-error").hidden = true;
-      dlg.showModal();
-    }
-    function commitImage(v) {
-      // sin src propio y con la descripción original = sin cambios
-      if (!v.src && (v.alt == null || v.alt === target.origAlt)) v = null;
-      else if (v.alt === target.origAlt) delete v.alt;
-      setValue(target.scope, target.key, v);
-      post({ type: "set", scope: target.scope, key: target.key, value: v ? forView(v) : null });
-      if (v && v.alt == null) post({ type: "set", scope: target.scope, key: target.key, value: { alt: target.origAlt } });
-    }
-    function currentImage() { return clone(store(target.scope)[target.key] || {}); }
-
+    var onImage = null, onImageError = null;
+    function chooseImage(ok, fail) { onImage = ok; onImageError = fail; $("file").click(); }
     function toDataURL(file) {
       return new Promise(function (resolve, reject) {
         var url = URL.createObjectURL(file), im = new Image();
@@ -239,34 +619,12 @@
         im.src = url;
       });
     }
-
-    $("dlg-pick").addEventListener("click", function () { $("dlg-file").click(); });
-    $("dlg-file").addEventListener("change", function () {
-      var file = this.files[0];
+    $("file").addEventListener("change", function () {
+      var file = this.files[0], ok = onImage, fail = onImageError;
       this.value = "";
       if (!file) return;
-      $("dlg-error").hidden = true;
-      toDataURL(file).then(function (dataUrl) {
-        var v = currentImage();
-        v.src = dataUrl;
-        $("dlg-img").src = dataUrl;
-        commitImage(v);
-      }, function () {
-        $("dlg-error").textContent = "No se pudo leer «" + file.name + "». Usa una imagen JPG, PNG o WebP (las fotos HEIC del iPhone hay que exportarlas antes a JPG).";
-        $("dlg-error").hidden = false;
-      });
+      toDataURL(file).then(ok, function () { fail(file.name); });
     });
-    $("dlg-alt").addEventListener("change", function () {
-      var v = currentImage();
-      v.alt = this.value.trim();
-      commitImage(v);
-    });
-    $("dlg-restore").addEventListener("click", function () {
-      if (store(target.scope)[target.key] != null) commitImage({});
-      $("dlg-img").src = target.origSrc;
-      $("dlg-alt").value = target.origAlt;
-    });
-    $("dlg-done").addEventListener("click", function () { dlg.close(); });
 
     /* ---------- Carpeta del sitio (Chrome / Edge) ---------- */
     var canFolder = "showDirectoryPicker" in window;
@@ -286,25 +644,27 @@
     function showFolder() {
       var b = $("btn-folder");
       b.hidden = !canFolder;
-      b.classList.toggle("is-on", !!dir);
-      b.textContent = dir ? "Carpeta: " + dir.name + " ✓" : "Conectar carpeta del sitio";
-      b.title = dir ? "Guardar escribe directamente en esta carpeta. Clic para elegir otra."
-                    : "Elige la carpeta del sitio (la que contiene index.html) para guardar directamente en ella.";
+      b.textContent = dir ? "Elegir otra carpeta" : "Conectar carpeta del sitio";
+      $("folder-text").textContent = !canFolder
+        ? "Este navegador no puede escribir en carpetas: al guardar se descargará contenido.js para que lo copies en assets/js/. Con Chrome o Edge se guarda directamente."
+        : dir ? "Conectada: «" + dir.name + "». Al guardar se escribe directamente " + FILE.join("/") + " y las fotos nuevas van a " + IMG_DIR.join("/") + "/."
+              : "Conecta la carpeta del sitio (la que contiene index.html) para que Guardar escriba directamente en ella. Sin conectar, se descarga contenido.js.";
     }
     async function pickFolder() {
       var h;
-      try { h = await window.showDirectoryPicker({ mode: "readwrite" }); } catch (e) { return; }
+      try { h = await window.showDirectoryPicker({ mode: "readwrite" }); } catch (e) { return false; }
       try {
         await h.getFileHandle("index.html");
         await h.getDirectoryHandle("assets");
       } catch (e) {
         alert("Esa no parece la carpeta del sitio.\nElige la carpeta que contiene index.html y la carpeta assets.");
-        return;
+        return false;
       }
       dir = h;
       try { await idb("readwrite", function (s) { return s.put(h, "dir"); }); } catch (e) {}
       showFolder();
       toast("Carpeta conectada. Guardar escribirá en " + FILE.join("/") + ".");
+      return true;
     }
     async function writeFile(path, data) {
       var d = dir;
@@ -316,7 +676,7 @@
     }
     $("btn-folder").addEventListener("click", pickFolder);
     if (canFolder) {
-      idb("readonly", function (s) { return s.get("dir"); }).then(function (h) { if (h) dir = h; showFolder(); }, showFolder);
+      idb("readonly", function (s) { return s.get("dir"); }).then(function (h) { if (h) dir = h; showFolder(); if (!$("view-escritorio").hidden) renderDashboard(); }, function () {});
     }
 
     /* ---------- Guardar ---------- */
@@ -328,8 +688,8 @@
         });
       });
     }
-    function fileText() {
-      draft.actualizado = new Date().toISOString();
+    function fileText(stamp) {
+      if (stamp) draft.actualizado = new Date().toISOString();
       return "/* Contenido editable del sitio Inspira.\n   Archivo generado por admin.html — no editar a mano. */\n" +
         "window.INSPIRA_CONTENIDO = " + JSON.stringify(draft, null, 2) + ";\n";
     }
@@ -368,27 +728,36 @@
         if (dir) {
           if (await dir.requestPermission({ mode: "readwrite" }) !== "granted") throw new Error("No se dio permiso para escribir en la carpeta.");
           var n = await exportImages();
-          await writeFile(FILE, fileText());
+          await writeFile(FILE, fileText(true));
           toast("Guardado en " + FILE.join("/") + (n ? " y " + n + (n === 1 ? " imagen" : " imágenes") + " en " + IMG_DIR.join("/") : "") +
             ". Sube los cambios al hosting para publicarlos.", 9000);
         } else {
           var embedded = 0;
           eachImage(function () { embedded++; });
-          download("contenido.js", fileText());
+          download("contenido.js", fileText(true));
           toast("Se descargó contenido.js. Cópialo en " + FILE.slice(0, -1).join("/") + "/ (reemplaza el anterior) y súbelo al hosting." +
-            (embedded && canFolder ? " Consejo: con «Conectar carpeta del sitio» las imágenes se guardan como archivos y la web carga más rápido." : ""), 12000);
+            (embedded && canFolder ? " Consejo: conecta la carpeta del sitio en Ajustes para que las fotos se guarden como archivos y la web cargue más rápido." : ""), 12000);
         }
-        dirty = 0;
-        setStatus();
+        setDirty(false);
+        if (!$("view-escritorio").hidden) renderDashboard();
       } catch (e) {
         alert("No se pudo guardar: " + (e && e.message ? e.message : e));
       }
       btn.disabled = false;
     });
 
+    $("btn-export").addEventListener("click", function () { download("contenido.js", fileText(false)); });
+    $("btn-reset-all").addEventListener("click", function () {
+      if (!confirm("¿Quitar TODOS los cambios y volver el sitio a su contenido original?\nSe aplicará cuando pulses Guardar cambios.")) return;
+      draft.global = {}; draft.paginas = {};
+      mode = null;
+      setDirty(true);
+      toast("Listo. Pulsa «Guardar cambios» para aplicarlo.");
+    });
+
+    setDirty(false);
     showFolder();
-    setStatus();
-    open(current);
+    route();
   })();
   </script>
 </body>
