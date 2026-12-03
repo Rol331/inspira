@@ -415,8 +415,10 @@
       plx.forEach(function (sec) {
         var r = sec.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
-        var p = (vh - r.top) / (vh + r.height) * 2 - 1; // -1 entra por abajo → 1 sale por arriba
-        $(".parallax__bg", sec).style.transform = "translate3d(0," + (p * r.height * 0.13).toFixed(1) + "px,0)";
+        // La foto se mantiene alineada a la ventana: la sección "pasa" sobre ella
+        var bg = $(".parallax__bg", sec);
+        bg.style.height = vh + "px";
+        bg.style.transform = "translate3d(0," + (-r.top).toFixed(1) + "px,0)";
       });
     };
     window.addEventListener("scroll", function () {

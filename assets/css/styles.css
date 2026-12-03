@@ -708,3 +708,8 @@ img, iframe, video { max-width: 100%; }
 @media (min-width: 768px) and (max-width: 991px) {
   .grid-3 { grid-template-columns: repeat(3, 1fr); gap: 16px; }
 }
+
+/* Franja parallax: la foto queda fija y la página pasa por encima (también en iPhone) */
+.parallax { height: clamp(380px, 70vh, 640px); }
+.parallax__bg { top: 0; height: 100vh; height: 100lvh; will-change: transform; }
+@media (max-width: 767px) { .parallax { height: 340px; } }
