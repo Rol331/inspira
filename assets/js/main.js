@@ -83,7 +83,7 @@
         d.setAttribute("aria-current", k === current ? "true" : "false");
       });
     };
-    var play = function () { if (reduce) return; stop(); timer = setInterval(function () { go(current + 1); }, DURATION); };
+    var play = function () { if (reduce || window.INSPIRA_ADMIN) return; stop(); timer = setInterval(function () { go(current + 1); }, DURATION); };
     var stop = function () { clearInterval(timer); };
 
     dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); play(); }); });
@@ -133,7 +133,7 @@
       s.addEventListener("click", function () { clearInterval(stepTimer); setStep(k); });
     });
     setStep(0);
-    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if ("IntersectionObserver" in window && !window.INSPIRA_ADMIN && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       var started = false;
       new IntersectionObserver(function (entries, obs) {
         if (entries[0].isIntersecting && !started) { started = true; autoSteps(); obs.disconnect(); }

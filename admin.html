@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administrador · Inspira</title>
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png">
+  <style>
+    :root { --blue: #1170d2; --blue-d: #0b56a4; --ink: #151a1e; --gray: #6b7680; --line: #e3e7eb; --bg: #f3f5f7; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; font: 14px/1.4 Montserrat, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+    button, input { font: inherit; color: inherit; }
+
+    .bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand img { height: 30px; width: auto; }
+    .tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tab { padding: 7px 12px; border: 0; border-radius: 8px; background: none; font-weight: 600; color: var(--gray); cursor: pointer; }
+    .tab:hover { background: var(--bg); color: var(--ink); }
+    .tab.is-active { background: var(--blue); color: #fff; }
+    .tools { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
+    .btn { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-weight: 600; cursor: pointer; }
+    .btn:hover { border-color: #c5ccd3; }
+    .btn--primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn--primary:hover { background: var(--blue-d); border-color: var(--blue-d); }
+    .btn.is-on { background: #e8f1fb; border-color: var(--blue); color: var(--blue-d); }
+    .btn[hidden] { display: none; }
+    .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .seg button { padding: 8px 11px; border: 0; background: #fff; font-weight: 600; color: var(--gray); cursor: pointer; }
+    .seg button.is-active { background: var(--ink); color: #fff; }
+    .status { font-size: 13px; color: var(--gray); min-width: 130px; text-align: right; }
+    .status.is-dirty { color: #b45309; font-weight: 600; }
+
+    .hint { padding: 7px 16px; background: #e8f1fb; color: #0b3f78; font-size: 13px; border-bottom: 1px solid #cfe1f5; }
+    .stage { flex: 1; min-height: 0; display: flex; justify-content: center; }
+    .stage iframe { width: 100%; height: 100%; border: 0; background: #fff; }
+    .stage.is-mobile { padding: 16px 0; }
+    .stage.is-mobile iframe { width: 390px; border-radius: 18px; box-shadow: 0 8px 40px rgba(0,0,0,.2); }
+
+    dialog { width: min(480px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 14px; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+    dialog::backdrop { background: rgba(10,18,22,.55); }
+    .dlg { padding: 20px; display: grid; gap: 14px; }
+    .dlg h2 { margin: 0; font-size: 17px; }
+    .dlg__preview { display: grid; place-items: center; height: 220px; border-radius: 10px; overflow: hidden;
+      background: repeating-conic-gradient(#eceff2 0% 25%, #fff 0% 50%) 50% / 20px 20px; }
+    .dlg__preview img { max-width: 100%; max-height: 220px; object-fit: contain; }
+    .dlg label { display: grid; gap: 5px; font-weight: 600; font-size: 13px; }
+    .dlg input[type="text"] { padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; font-weight: 400; }
+    .dlg small { color: var(--gray); font-weight: 400; }
+    .dlg__row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .dlg__row .btn--primary { margin-left: auto; }
+    .dlg__error { margin: 0; color: #b91c1c; font-size: 13px; }
+
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); max-width: min(620px, calc(100vw - 32px)); padding: 12px 18px; border-radius: 10px;
+      background: var(--ink); color: #fff; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 10; }
+    .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><img src="assets/img/logo.webp" alt="Inspira"><span>Administrador</span></div>
+    <nav class="tabs" id="tabs" aria-label="Páginas"></nav>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Vista previa">
+        <button type="button" data-view="desktop" class="is-active">Escritorio</button>
+        <button type="button" data-view="mobile">Móvil</button>
+      </div>
+      <span class="status" id="status">Sin cambios</span>
+      <button class="btn" type="button" id="btn-reset" title="Vuelve esta página a su contenido original">Restaurar página</button>
+      <button class="btn" type="button" id="btn-folder" hidden>Conectar carpeta del sitio</button>
+      <button class="btn btn--primary" type="button" id="btn-save">Guardar</button>
+    </div>
+  </header>
+  <div class="hint">Haz clic sobre cualquier <strong>texto</strong> para escribir encima. Usa el botón azul <strong>«Cambiar imagen»</strong> que aparece sobre cada foto. El menú y el pie se editan una sola vez y cambian en todas las páginas. Al terminar pulsa <strong>Guardar</strong>.</div>
+
+  <main class="stage" id="stage"><iframe id="frame" title="Vista previa de la página"></iframe></main>
+
+  <dialog id="dlg">
+    <div class="dlg">
+      <h2 id="dlg-title">Cambiar imagen</h2>
+      <div class="dlg__preview"><img id="dlg-img" alt=""></div>
+      <p class="dlg__error" id="dlg-error" hidden></p>
+      <label id="dlg-alt-wrap">Descripción de la imagen
+        <input type="text" id="dlg-alt" autocomplete="off">
+        <small>La leen Google y los lectores de pantalla. Ej.: «Cocina blanca con isla de mármol».</small>
+      </label>
+      <input type="file" id="dlg-file" accept="image/*" hidden>
+      <div class="dlg__row">
+        <button class="btn" type="button" id="dlg-pick">Elegir otra imagen…</button>
+        <button class="btn" type="button" id="dlg-restore">Restaurar original</button>
+        <button class="btn btn--primary" type="button" id="dlg-done">Listo</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="assets/js/contenido.js"></script>
+  <script>
+  (function () {
+    "use strict";
+
+    var PAGES = [
+      ["index", "Inicio"], ["nosotros", "Nosotros"], ["servicios", "Servicios"],
+      ["proyectos", "Proyectos"], ["disena-con-ia", "Diseña con IA"], ["contacto", "Contacto"]
+    ];
+    var FILE = ["assets", "js", "contenido.js"];   // el único archivo donde se guarda todo
+    var IMG_DIR = ["assets", "img", "admin"];      // imágenes nuevas (solo con carpeta conectada)
+    var MAX_SIDE = 1800;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var frame = $("frame");
+
+    // Borrador: copia de lo guardado + cambios de esta sesión
+    var saved = window.INSPIRA_CONTENIDO || {};
+    var draft = { version: 1, actualizado: saved.actualizado || "", global: clone(saved.global), paginas: clone(saved.paginas) };
+    var previews = {};   // ruta de imagen recién guardada → data URL (aún no publicada)
+    var current = "index", dirty = 0, dir = null;
+
+    function clone(o) { return JSON.parse(JSON.stringify(o || {})); }
+
+    /* ---------- Estado ---------- */
+    function setStatus() {
+      var s = $("status");
+      s.textContent = dirty ? "Cambios sin guardar" : "Sin cambios";
+      s.classList.toggle("is-dirty", dirty > 0);
+    }
+    var toastTimer;
+    function toast(msg, ms) {
+      var t = $("toast");
+      t.textContent = msg;
+      t.classList.add("is-visible");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove("is-visible"); }, ms || 6000);
+    }
+    window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+    /* ---------- Borrador ---------- */
+    function store(scope, create) {
+      if (scope === "global") return draft.global;
+      if (!draft.paginas[scope] && create) draft.paginas[scope] = {};
+      return draft.paginas[scope] || {};
+    }
+    function setValue(scope, key, value) {
+      var st = store(scope, value != null);
+      if (value == null) delete st[key]; else st[key] = value;
+      if (scope !== "global" && draft.paginas[scope] && !Object.keys(draft.paginas[scope]).length) delete draft.paginas[scope];
+      dirty++;
+      setStatus();
+    }
+    // Lo que ve la vista previa: las imágenes guardadas en esta sesión aún no están publicadas
+    function forView(v) {
+      if (v && typeof v === "object" && previews[v.src]) { v = clone(v); v.src = previews[v.src]; }
+      return v;
+    }
+    function mapView(st) {
+      var out = {};
+      Object.keys(st || {}).forEach(function (k) { out[k] = forView(st[k]); });
+      return out;
+    }
+    function post(msg) { msg.inspira = true; frame.contentWindow.postMessage(msg, "*"); }
+
+    /* ---------- Páginas ---------- */
+    PAGES.forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tab"; b.textContent = p[1]; b.dataset.page = p[0];
+      b.addEventListener("click", function () { open(p[0]); });
+      $("tabs").appendChild(b);
+    });
+    function open(page) {
+      current = page;
+      document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("is-active", t.dataset.page === page); });
+      frame.src = page + ".html?editar=1";
+    }
+    document.querySelectorAll("[data-view]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll("[data-view]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+        $("stage").classList.toggle("is-mobile", b.dataset.view === "mobile");
+      });
+    });
+
+    window.addEventListener("message", function (e) {
+      if (e.source !== frame.contentWindow || !e.data || !e.data.inspira) return;
+      var m = e.data;
+      if (m.type === "ready") post({ type: "draft", global: mapView(draft.global), pagina: mapView(draft.paginas[m.page]) });
+      else if (m.type === "change") setValue(m.scope, m.key, m.value);
+      else if (m.type === "image") openImage(m);
+    });
+
+    $("btn-reset").addEventListener("click", function () {
+      if (!draft.paginas[current]) { toast("Esta página ya tiene su contenido original."); return; }
+      if (!confirm("¿Volver esta página a sus textos e imágenes originales?\n(El menú y el pie no cambian.)")) return;
+      delete draft.paginas[current];
+      dirty++; setStatus();
+      open(current);
+    });
+
+    /* ---------- Imágenes ---------- */
+    var dlg = $("dlg"), target = null;
+
+    function openImage(m) {
+      target = m;
+      var v = store(m.scope)[m.key] || {};
+      $("dlg-title").textContent = "Cambiar " + m.label;
+      $("dlg-img").src = v.src ? forView(v).src : m.origSrc;
+      $("dlg-alt-wrap").hidden = m.kind === "bg";
+      $("dlg-alt").value = typeof v.alt === "string" ? v.alt : m.origAlt;
+      $("dlg-error").hidden = true;
+      dlg.showModal();
+    }
+    function commitImage(v) {
+      // sin src propio y con la descripción original = sin cambios
+      if (!v.src && (v.alt == null || v.alt === target.origAlt)) v = null;
+      else if (v.alt === target.origAlt) delete v.alt;
+      setValue(target.scope, target.key, v);
+      post({ type: "set", scope: target.scope, key: target.key, value: v ? forView(v) : null });
+      if (v && v.alt == null) post({ type: "set", scope: target.scope, key: target.key, value: { alt: target.origAlt } });
+    }
+    function currentImage() { return clone(store(target.scope)[target.key] || {}); }
+
+    function toDataURL(file) {
+      return new Promise(function (resolve, reject) {
+        var url = URL.createObjectURL(file), im = new Image();
+        im.onload = function () {
+          URL.revokeObjectURL(url);
+          var w = im.naturalWidth, h = im.naturalHeight;
+          if (!w || !h) { reject(); return; }
+          var s = Math.min(1, MAX_SIDE / Math.max(w, h));
+          var c = document.createElement("canvas");
+          c.width = Math.round(w * s); c.height = Math.round(h * s);
+          c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+          var out = c.toDataURL("image/webp", 0.82);
+          if (out.indexOf("data:image/webp") !== 0) out = c.toDataURL("image/jpeg", 0.85);
+          resolve(out);
+        };
+        im.onerror = function () { URL.revokeObjectURL(url); reject(); };
+        im.src = url;
+      });
+    }
+
+    $("dlg-pick").addEventListener("click", function () { $("dlg-file").click(); });
+    $("dlg-file").addEventListener("change", function () {
+      var file = this.files[0];
+      this.value = "";
+      if (!file) return;
+      $("dlg-error").hidden = true;
+      toDataURL(file).then(function (dataUrl) {
+        var v = currentImage();
+        v.src = dataUrl;
+        $("dlg-img").src = dataUrl;
+        commitImage(v);
+      }, function () {
+        $("dlg-error").textContent = "No se pudo leer «" + file.name + "». Usa una imagen JPG, PNG o WebP (las fotos HEIC del iPhone hay que exportarlas antes a JPG).";
+        $("dlg-error").hidden = false;
+      });
+    });
+    $("dlg-alt").addEventListener("change", function () {
+      var v = currentImage();
+      v.alt = this.value.trim();
+      commitImage(v);
+    });
+    $("dlg-restore").addEventListener("click", function () {
+      if (store(target.scope)[target.key] != null) commitImage({});
+      $("dlg-img").src = target.origSrc;
+      $("dlg-alt").value = target.origAlt;
+    });
+    $("dlg-done").addEventListener("click", function () { dlg.close(); });
+
+    /* ---------- Carpeta del sitio (Chrome / Edge) ---------- */
+    var canFolder = "showDirectoryPicker" in window;
+
+    function idb(mode, fn) {
+      return new Promise(function (resolve, reject) {
+        var open = indexedDB.open("inspira-admin", 1);
+        open.onupgradeneeded = function () { open.result.createObjectStore("kv"); };
+        open.onerror = function () { reject(open.error); };
+        open.onsuccess = function () {
+          var tx = open.result.transaction("kv", mode), req = fn(tx.objectStore("kv"));
+          tx.oncomplete = function () { resolve(req && req.result); };
+          tx.onerror = function () { reject(tx.error); };
+        };
+      });
+    }
+    function showFolder() {
+      var b = $("btn-folder");
+      b.hidden = !canFolder;
+      b.classList.toggle("is-on", !!dir);
+      b.textContent = dir ? "Carpeta: " + dir.name + " ✓" : "Conectar carpeta del sitio";
+      b.title = dir ? "Guardar escribe directamente en esta carpeta. Clic para elegir otra."
+                    : "Elige la carpeta del sitio (la que contiene index.html) para guardar directamente en ella.";
+    }
+    async function pickFolder() {
+      var h;
+      try { h = await window.showDirectoryPicker({ mode: "readwrite" }); } catch (e) { return; }
+      try {
+        await h.getFileHandle("index.html");
+        await h.getDirectoryHandle("assets");
+      } catch (e) {
+        alert("Esa no parece la carpeta del sitio.\nElige la carpeta que contiene index.html y la carpeta assets.");
+        return;
+      }
+      dir = h;
+      try { await idb("readwrite", function (s) { return s.put(h, "dir"); }); } catch (e) {}
+      showFolder();
+      toast("Carpeta conectada. Guardar escribirá en " + FILE.join("/") + ".");
+    }
+    async function writeFile(path, data) {
+      var d = dir;
+      for (var i = 0; i < path.length - 1; i++) d = await d.getDirectoryHandle(path[i], { create: true });
+      var fh = await d.getFileHandle(path[path.length - 1], { create: true });
+      var w = await fh.createWritable();
+      await w.write(data);
+      await w.close();
+    }
+    $("btn-folder").addEventListener("click", pickFolder);
+    if (canFolder) {
+      idb("readonly", function (s) { return s.get("dir"); }).then(function (h) { if (h) dir = h; showFolder(); }, showFolder);
+    }
+
+    /* ---------- Guardar ---------- */
+    function eachImage(fn) {
+      [draft.global].concat(Object.keys(draft.paginas).map(function (p) { return draft.paginas[p]; })).forEach(function (st) {
+        Object.keys(st).forEach(function (k) {
+          var v = st[k];
+          if (v && typeof v === "object" && typeof v.src === "string" && v.src.indexOf("data:") === 0) fn(v, k);
+        });
+      });
+    }
+    function fileText() {
+      draft.actualizado = new Date().toISOString();
+      return "/* Contenido editable del sitio Inspira.\n   Archivo generado por admin.html — no editar a mano. */\n" +
+        "window.INSPIRA_CONTENIDO = " + JSON.stringify(draft, null, 2) + ";\n";
+    }
+    // Con carpeta conectada cada imagen nueva pasa a ser un archivo y en contenido.js queda solo su ruta
+    async function exportImages() {
+      var list = [], n = 0, stamp = Date.now().toString(36);
+      eachImage(function (v, k) { list.push([v, k]); });
+      for (var i = 0; i < list.length; i++) {
+        var v = list[i][0], dataUrl = v.src;
+        var base = list[i][1].replace(/#\d+$/, "").split("/").pop().replace(/\.\w+$/, "")
+          .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 30) || "imagen";
+        var ext = dataUrl.indexOf("data:image/webp") === 0 ? "webp" : dataUrl.indexOf("data:image/png") === 0 ? "png" : "jpg";
+        var name = base + "-" + stamp + (n++).toString(36) + "." + ext;
+        var blob = await (await fetch(dataUrl)).blob();
+        await writeFile(IMG_DIR.concat(name), blob);
+        var path = IMG_DIR.join("/") + "/" + name;
+        previews[path] = dataUrl;
+        v.src = path;
+      }
+      return n;
+    }
+    function download(name, text) {
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([text], { type: "text/javascript" }));
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    }
+
+    $("btn-save").addEventListener("click", async function () {
+      var btn = this;
+      btn.disabled = true;
+      try {
+        if (dir) {
+          if (await dir.requestPermission({ mode: "readwrite" }) !== "granted") throw new Error("No se dio permiso para escribir en la carpeta.");
+          var n = await exportImages();
+          await writeFile(FILE, fileText());
+          toast("Guardado en " + FILE.join("/") + (n ? " y " + n + (n === 1 ? " imagen" : " imágenes") + " en " + IMG_DIR.join("/") : "") +
+            ". Sube los cambios al hosting para publicarlos.", 9000);
+        } else {
+          var embedded = 0;
+          eachImage(function () { embedded++; });
+          download("contenido.js", fileText());
+          toast("Se descargó contenido.js. Cópialo en " + FILE.slice(0, -1).join("/") + "/ (reemplaza el anterior) y súbelo al hosting." +
+            (embedded && canFolder ? " Consejo: con «Conectar carpeta del sitio» las imágenes se guardan como archivos y la web carga más rápido." : ""), 12000);
+        }
+        dirty = 0;
+        setStatus();
+      } catch (e) {
+        alert("No se pudo guardar: " + (e && e.message ? e.message : e));
+      }
+      btn.disabled = false;
+    });
+
+    showFolder();
+    setStatus();
+    open(current);
+  })();
+  </script>
+</body>
+</html>
