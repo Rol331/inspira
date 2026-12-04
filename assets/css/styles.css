@@ -543,10 +543,10 @@ body.nav-open { overflow: hidden; }
   background: #fff; padding: 6px 12px 9px; border-radius: 0 0 18px 18px;
   box-shadow: 0 10px 26px rgba(16,24,27,.14);
 }
-.header .logo__img { height: 46px; }
+.header .logo__img { height: 44px; }
 @media (min-width: 992px) {
   .header .logo { padding: 8px 18px 12px; border-radius: 0 0 24px 24px; }
-  .header .logo__img { height: 60px; }
+  .header .logo__img { height: 58px; }
 }
 
 /* "Cuéntanos tu proyecto" en blanco, discreto */
@@ -599,10 +599,10 @@ body.nav-open { overflow: hidden; }
   .nav__link::after { left: 8px; right: 8px; }
   .header__cta { padding: 9px 14px; font-size: .8rem; }
   .header .logo { padding: 7px 14px 10px; }
-  .header .logo__img { height: 54px; }
+  .header .logo__img { height: 52px; }
 }
 @media (min-width: 992px) and (max-width: 1099px) {
-  .header .logo__img { height: 48px; }
+  .header .logo__img { height: 46px; }
   .nav__link { padding: 10px 6px; font-size: .8rem; }
   .nav__spark { display: none; }
 }
