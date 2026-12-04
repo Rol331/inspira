@@ -537,16 +537,12 @@ body.nav-open { overflow: hidden; }
    Correcciones (dic 2026)
    ========================================================= */
 
-/* Logo más grande sobre pestaña blanca que sobresale del header */
-.header .logo {
-  align-self: flex-start; position: relative; z-index: 2;
-  background: #fff; padding: 8px 16px 12px; border-radius: 0 0 22px 22px;
-  box-shadow: 0 10px 26px rgba(16,24,27,.14);
-}
-.header .logo__img { height: 56px; }
+/* Logo grande, centrado verticalmente y dentro de la barra */
+.header .logo { align-self: center; padding: 0; background: none; box-shadow: none; }
+.header .logo__img { height: 50px; }
 @media (min-width: 992px) {
-  .header .logo { padding: 10px 24px 16px; border-radius: 0 0 30px 30px; }
-  .header .logo__img { height: 74px; }
+  :root { --header-h: 88px; }
+  .header .logo__img { height: 64px; }
 }
 
 /* "Cuéntanos tu proyecto" en blanco, discreto */
@@ -598,11 +594,10 @@ body.nav-open { overflow: hidden; }
   .nav__link { padding: 10px 8px; font-size: .84rem; }
   .nav__link::after { left: 8px; right: 8px; }
   .header__cta { padding: 9px 14px; font-size: .8rem; }
-  .header .logo { padding: 8px 18px 12px; }
-  .header .logo__img { height: 62px; }
+  .header .logo__img { height: 58px; }
 }
 @media (min-width: 992px) and (max-width: 1099px) {
-  .header .logo__img { height: 54px; }
+  .header .logo__img { height: 52px; }
   .nav__link { padding: 10px 6px; font-size: .8rem; }
   .nav__spark { display: none; }
 }

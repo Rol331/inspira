@@ -7,7 +7,7 @@
 
   var WA_NUMBER = "51982219856";
   // Mensajes de wa.link/tza14t (general) y wa.link/5lygu5 (Diseña con IA)
-  var WA_DEFAULT_MSG = "¡Hola, Inspira! 👋 Me encantaría diseñar un espacio con ustedes y solicitar una evaluación. ¿Cómo podemos empezar?";
+  var WA_DEFAULT_MSG = "¡Hola, Inspira! Me encantaría diseñar un espacio con ustedes y solicitar una evaluación. ¿Cómo podemos empezar?";
   var WA_IA_MSG = "¡Hola, Inspira! Me gustaría probar su herramienta de IA para diseñar mi cocina u otro espacio.";
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
@@ -337,12 +337,12 @@
       // Sin backend: se envía el resumen por WhatsApp.
       // Para guardar los adjuntos, conectar el atributo action del form a un servicio
       // (Formspree, Getform, PHP propio, etc.) y quitar este bloque.
-      var msg = "Hola Inspira 👋, quiero solicitar una evaluación.\n\n" +
-        "• Nombre: " + nombre + "\n" +
-        "• WhatsApp: " + whatsapp + "\n" +
-        "• Ciudad / Distrito: " + distrito + "\n" +
-        "• Ambiente: " + ambiente +
-        (data.get("mensaje") ? "\n• Detalle: " + data.get("mensaje").trim() : "") +
+      var msg = "Hola Inspira, quiero solicitar una evaluación.\n\n" +
+        "- Nombre: " + nombre + "\n" +
+        "- WhatsApp: " + whatsapp + "\n" +
+        "- Ciudad / Distrito: " + distrito + "\n" +
+        "- Ambiente: " + ambiente +
+        (data.get("mensaje") ? "\n- Detalle: " + data.get("mensaje").trim() : "") +
         (fileInput && fileInput.files.length ? "\n\n(Tengo fotos/planos para compartir por aquí.)" : "");
       window.open(waLink(msg), "_blank", "noopener");
 
@@ -389,12 +389,12 @@
       var code = makeCode();
       var idea = (data.get("mensaje") || "").trim();
       var msg = WA_IA_MSG + "\n\n" +
-        "• Código: " + code + "\n" +
-        "• Nombre: " + nombre + "\n" +
-        "• WhatsApp: " + whatsapp + "\n" +
-        "• Ciudad / Distrito: " + distrito + "\n" +
-        "• Espacio: " + espacio +
-        (idea ? "\n• Idea: " + idea : "");
+        "- Código: " + code + "\n" +
+        "- Nombre: " + nombre + "\n" +
+        "- WhatsApp: " + whatsapp + "\n" +
+        "- Ciudad / Distrito: " + distrito + "\n" +
+        "- Espacio: " + espacio +
+        (idea ? "\n- Idea: " + idea : "");
       var link = waLink(msg);
       track("generate_lead", { form: "disena_con_ia", espacio: espacio });
       window.open(link, "_blank", "noopener");
