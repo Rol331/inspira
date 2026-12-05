@@ -540,13 +540,13 @@ body.nav-open { overflow: hidden; }
 /* Logo sobre pestaña blanca que sobresale del header (tamaño moderado) */
 .header .logo {
   align-self: flex-start; position: relative; z-index: 2;
-  background: #fff; padding: 20px 12px 12px; border-radius: 0 0 18px 18px;
+  background: #fff; padding: 25px 12px 7px; border-radius: 0 0 18px 18px;
   box-shadow: 0 10px 26px rgba(16,24,27,.14);
 }
 .header .logo__img { height: 44px; }
 @media (min-width: 992px) {
-  .header .logo { padding: 26px 18px 16px; border-radius: 0 0 24px 24px; }
-  .header .logo__img { height: 58px; }
+  .header .logo { padding: 42px 18px 8px; border-radius: 0 0 24px 24px; }
+  .header .logo__img { height: 50px; }
 }
 
 /* "Cuéntanos tu proyecto" en blanco, discreto */
@@ -598,12 +598,12 @@ body.nav-open { overflow: hidden; }
   .nav__link { padding: 10px 8px; font-size: .84rem; }
   .nav__link::after { left: 8px; right: 8px; }
   .header__cta { padding: 9px 14px; font-size: .8rem; }
-  .header .logo { padding: 18px 16px 12px; }
-  .header .logo__img { height: 52px; }
+  .header .logo { padding: 30px 16px 6px; }
+  .header .logo__img { height: 46px; }
 }
 @media (min-width: 992px) and (max-width: 1099px) {
-  .header .logo { padding: 16px 14px 12px; }
-  .header .logo__img { height: 46px; }
+  .header .logo { padding: 26px 14px 6px; }
+  .header .logo__img { height: 42px; }
   .nav__link { padding: 10px 6px; font-size: .8rem; }
   .nav__spark { display: none; }
 }
